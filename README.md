@@ -95,7 +95,7 @@ uv run python -m src.dashboard.server --port 8501
 # Open http://127.0.0.1:8501/
 ```
 
-Or publish the self-contained static snapshot at [docs/index.html](docs/index.html) directly on **GitHub Pages** (`Settings → Pages → Branch: main → Folder: /docs`), or deploy the live backend container to Render / Fly.io / Railway using the included [Dockerfile](Dockerfile):
+Or publish the self-contained static snapshot at [docs/index.html](docs/index.html) automatically via the included GitHub Actions workflow ([.github/workflows/ci-pages.yml](.github/workflows/ci-pages.yml)) — on every push to `main`, it runs `ruff`, `pytest`, and `python -m src.pipeline`, then deploys `docs/` to GitHub Pages (`Settings → Pages → Source: GitHub Actions`). To host the live upload + SQL backend, deploy the included [Dockerfile](Dockerfile) to Render / Fly.io / Railway:
 
 ```bash
 docker build -t payment-recon .
@@ -163,6 +163,8 @@ uv run python -m src.pipeline --input-dir data/my_exports --output-dir data/my_p
 
 ```text
 01-payment-reconciliation-anomaly/
+├── .github/workflows/
+│   └── ci-pages.yml                     # Automated ruff + pytest + DuckDB rebuild + GitHub Pages deploy
 ├── data/
 │   ├── raw/                             # Generated raw extracts, ops logs, ground-truth manifest
 │   └── processed/                       # DuckDB warehouse, anomaly alerts, triage tickets, metrics
