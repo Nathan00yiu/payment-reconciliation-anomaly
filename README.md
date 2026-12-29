@@ -86,13 +86,20 @@ export GEMINI_API_KEY="your-key"
 uv run python -m src.pipeline --triage-mode gemini
 ```
 
-### Launch the Interactive FinOps Dashboard
+### Launch the Live FinOps Dashboard (Upload + SQL Workbench + Pipeline Terminal)
 
-Running `python -m src.pipeline` automatically builds a self-contained, zero-dependency HTML operations console at [docs/dashboard.html](docs/dashboard.html) (works offline by opening the file directly, or publishable directly on GitHub Pages):
+Run the live Python server to upload real CSV/JSONL files, execute live `dbt build` & exact-balance tests, query DuckDB via a sandboxed read-only **SQL Workbench** (`enable_external_access=false`), and run allowlisted commands (`tables`, `schema`, `inspect <order_id>`, `dbt test`, `reconcile`) in the **Pipeline Terminal**:
 
 ```bash
-# Rebuild from DuckDB and serve locally on http://127.0.0.1:8501/dashboard.html
-uv run python -m src.dashboard.build --serve --port 8501
+uv run python -m src.dashboard.server --port 8501
+# Open http://127.0.0.1:8501/
+```
+
+Or publish the self-contained static snapshot at [docs/index.html](docs/index.html) directly on **GitHub Pages** (`Settings → Pages → Branch: main → Folder: /docs`), or deploy the live backend container to Render / Fly.io / Railway using the included [Dockerfile](Dockerfile):
+
+```bash
+docker build -t payment-recon .
+docker run --rm -p 8501:8501 payment-recon
 ```
 
 ### Run Automated Test Suite & Linter
@@ -106,7 +113,8 @@ uv run ruff check src tests
 
 ```bash
 docker build -t payment-recon .
-docker run --rm payment-recon
+docker run --rm -p 8501:8501 payment-recon
+# Live dashboard + upload + SQL console at http://127.0.0.1:8501/
 ```
 
 ---
@@ -160,9 +168,9 @@ uv run python -m src.pipeline --input-dir data/my_exports --output-dir data/my_p
 │   └── processed/                       # DuckDB warehouse, anomaly alerts, triage tickets, metrics
 ├── docs/
 │   ├── architecture.md                  # Detailed architecture, data contracts & design decisions
-│   └── dashboard.html                   # Self-contained interactive FinOps dashboard export
+│   └── index.html                       # Self-contained GitHub Pages FinOps dashboard snapshot
 ├── src/
-│   ├── dashboard/                       # DuckDB exporter, HTML template & local server
+│   ├── dashboard/                       # DuckDB exporter, live upload server, SQL/CLI sandbox & UI
 │   ├── ingestion/
 │   │   ├── config.py                    # Merchant catalog, FX profiles, generator config
 │   │   ├── generator.py                 # Seeded 3-source generator + injected enterprise bugs
@@ -188,7 +196,9 @@ uv run python -m src.pipeline --input-dir data/my_exports --output-dir data/my_p
 │   ├── test_reconciliation.py           # dbt build, dedup integrity, exact balance & TZ tests
 │   ├── test_anomaly_detection.py        # FPR/Recall thresholds & zero-leakage mutation test
 │   ├── test_triage_agent.py             # Boundary enforcement, hallucination rejection & smoke eval
-│   └── test_real_data_mode.py           # Stripe export adapter & --skip-generate end-to-end tests
+│   ├── test_real_data_mode.py           # Stripe export adapter & --skip-generate end-to-end tests
+│   ├── test_dashboard.py                # Static HTML dashboard export verification
+│   └── test_live_server.py              # Live upload, SQL sandbox security & CLI allowlist tests
 ├── Dockerfile
 └── pyproject.toml
 ```

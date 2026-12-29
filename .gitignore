@@ -17,6 +17,7 @@ data/processed/*.duckdb
 data/processed/*.duckdb.wal
 data/processed/*.json
 data/processed/*.parquet
+data/uploads/
 
 # dbt build artifacts
 src/transformations/dbt_project/target/

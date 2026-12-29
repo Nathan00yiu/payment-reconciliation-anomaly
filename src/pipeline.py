@@ -234,8 +234,8 @@ def main() -> None:
     parser.add_argument(
         "--dashboard-out",
         type=Path,
-        default=PROJECT_ROOT / "docs" / "dashboard.html",
-        help="Path to export the interactive HTML dashboard (default: docs/dashboard.html).",
+        default=PROJECT_ROOT / "docs" / "index.html",
+        help="Path to export the interactive HTML dashboard (default: docs/index.html).",
     )
     args = parser.parse_args()
     metrics = run_pipeline(

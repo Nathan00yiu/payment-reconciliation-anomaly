@@ -26,6 +26,10 @@
       --red-bg: #fef2f2;
       --red-border: #fecaca;
       --slate-bg: #f1f5f9;
+      --term-bg: #0f172a;
+      --term-border: #1e293b;
+      --term-ink: #e2e8f0;
+      --term-muted: #94a3b8;
       --radius: 6px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -44,22 +48,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .num {
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; text-align: right; }
 
     /* App Shell */
-    .shell {
-      display: grid;
-      grid-template-columns: 232px 1fr;
-      min-height: 100vh;
-    }
+    .shell { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; }
 
     /* Sidebar */
     .sidebar {
@@ -81,688 +74,277 @@
     }
 
     .brand-mark {
-      width: 26px;
-      height: 26px;
-      border-radius: 5px;
-      background: var(--ink);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 5px;
+      background: var(--ink); color: #fff;
+      display: grid; place-items: center;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      letter-spacing: -0.5px; flex-shrink: 0;
     }
 
-    .brand-title {
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      line-height: 1.2;
-    }
+    .brand-title { font-weight: 600; font-size: 14px; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--ink-3); font-family: var(--font-mono); }
 
-    .brand-sub {
-      font-size: 11px;
-      color: var(--ink-3);
-      font-family: var(--font-mono);
-    }
-
-    .nav {
-      padding: 12px 10px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .nav { padding: 12px 10px; flex: 1; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
 
     .nav-section {
-      font-size: 10.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-3);
-      padding: 10px 10px 5px;
+      font-size: 10.5px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--ink-3); padding: 10px 10px 5px;
     }
 
     .nav-btn {
-      width: 100%;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-2);
-      padding: 8px 10px;
-      border-radius: 5px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
+      width: 100%; border: 1px solid transparent; background: transparent;
+      color: var(--ink-2); padding: 8px 10px; border-radius: 5px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; font-weight: 500; cursor: pointer; text-align: left;
       transition: background 120ms ease, color 120ms ease;
     }
 
-    .nav-btn:hover {
-      background: var(--surface-subtle);
-      color: var(--ink);
-    }
-
-    .nav-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: #dbeafe;
-      font-weight: 600;
-    }
+    .nav-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent); border-color: #dbeafe; font-weight: 600; }
 
     .nav-count {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 1px 6px;
-      border-radius: 10px;
-      background: var(--slate-bg);
-      color: var(--ink-2);
+      font-family: var(--font-mono); font-size: 11px; padding: 1px 6px;
+      border-radius: 10px; background: var(--slate-bg); color: var(--ink-2);
     }
+    .nav-btn.active .nav-count { background: #dbeafe; color: var(--accent); }
 
-    .nav-btn.active .nav-count {
-      background: #dbeafe;
-      color: var(--accent);
-    }
-
-    .sidebar-footer {
-      padding: 14px 16px;
-      border-top: 1px solid var(--border);
-      font-size: 11.5px;
-      color: var(--ink-3);
-    }
-
-    .sidebar-footer .meta-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 4px;
-    }
-
+    .sidebar-footer { padding: 14px 16px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--ink-3); }
+    .sidebar-footer .meta-row { display: flex; justify-content: space-between; margin-bottom: 4px; gap: 8px; }
     .sidebar-footer .meta-row:last-child { margin-bottom: 0; }
 
     /* Main Column */
-    .main {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
+    .main { display: flex; flex-direction: column; min-width: 0; }
 
     .topbar {
-      height: 54px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      height: 54px; background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 10; gap: 12px;
     }
 
-    .topbar-left {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-    }
+    .topbar-left { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+    .topbar h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+    .topbar-meta { font-size: 12px; color: var(--ink-3); font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .topbar-badges { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-    .topbar h1 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .topbar-meta {
-      font-size: 12px;
-      color: var(--ink-3);
-      font-family: var(--font-mono);
-    }
-
-    .topbar-badges {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .content {
-      padding: 22px 24px 40px;
-      max-width: 1420px;
-      width: 100%;
-    }
-
+    .content { padding: 22px 24px 40px; max-width: 1420px; width: 100%; }
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Badges & Pills */
+    /* Badges & Buttons */
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      font-family: var(--font-mono);
-      border: 1px solid var(--border);
-      background: var(--slate-bg);
-      color: var(--ink-2);
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px;
+      border-radius: 4px; font-size: 11px; font-weight: 600; font-family: var(--font-mono);
+      border: 1px solid var(--border); background: var(--slate-bg); color: var(--ink-2); white-space: nowrap;
     }
-
     .pill-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
     .pill-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
     .pill-red   { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
     .pill-blue  { background: var(--accent-soft); color: var(--accent); border-color: #bfdbfe; }
 
+    .btn {
+      height: 33px; padding: 0 13px; border-radius: 5px; font-size: 12.5px; font-weight: 500;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-sans); transition: background 120ms ease, border-color 120ms ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-subtle); border-color: #94a3b8; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-primary:hover:not(:disabled) { background: #1e293b; border-color: #1e293b; }
+    .btn-sm { height: 28px; padding: 0 10px; font-size: 11.5px; }
+
     /* Cards & Grids */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
+    .kpi-card { padding: 15px 16px; }
+    .kpi-label { font-size: 11.5px; font-weight: 500; color: var(--ink-3); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .kpi-value { font-family: var(--font-mono); font-size: 23px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .kpi-sub { margin-top: 6px; font-size: 11.5px; color: var(--ink-3); }
 
-    .kpi-card {
-      padding: 15px 16px;
-    }
-
-    .kpi-label {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--ink-3);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .kpi-value {
-      font-family: var(--font-mono);
-      font-size: 23px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.15;
-    }
-
-    .kpi-sub {
-      margin-top: 6px;
-      font-size: 11.5px;
-      color: var(--ink-3);
-    }
-
-    .panel {
-      margin-bottom: 18px;
-    }
-
+    .panel { margin-bottom: 18px; }
     .panel-header {
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      padding: 13px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
+    .panel-title { font-size: 13.5px; font-weight: 600; color: var(--ink); margin: 0; }
+    .panel-sub { font-size: 12px; color: var(--ink-3); margin: 2px 0 0; }
+    .panel-body { padding: 16px; }
 
-    .panel-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-      margin: 0;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .grid-3-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-bottom: 18px; }
 
-    .panel-sub {
-      font-size: 12px;
-      color: var(--ink-3);
-      margin: 2px 0 0;
+    /* Notice Banner */
+    .banner {
+      padding: 11px 14px; border-radius: var(--radius); border: 1px solid var(--border);
+      background: var(--surface-subtle); margin-bottom: 16px; font-size: 12.5px; color: var(--ink-2);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-
-    .panel-body {
-      padding: 16px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .grid-3-2 {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
+    .banner-amber { background: var(--amber-bg); border-color: var(--amber-border); color: #78350f; }
+    .banner-green { background: var(--green-bg); border-color: var(--green-border); color: #065f46; }
+    .banner-red   { background: var(--red-bg); border-color: var(--red-border); color: #991b1b; }
 
     /* Funnel Strip */
-    .funnel {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .funnel-step {
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 12px 14px;
-      background: var(--surface-subtle);
-      position: relative;
-    }
-
-    .funnel-step-num {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--ink-3);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .funnel-step-title {
-      font-weight: 600;
-      font-size: 13px;
-      margin: 3px 0 8px;
-      color: var(--ink);
-    }
-
-    .funnel-step-metric {
-      font-family: var(--font-mono);
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .funnel-step-note {
-      font-size: 11.5px;
-      color: var(--ink-3);
-      margin-top: 4px;
-    }
+    .funnel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .funnel-step { border: 1px solid var(--border); border-radius: 5px; padding: 12px 14px; background: var(--surface-subtle); }
+    .funnel-step-num { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; }
+    .funnel-step-title { font-weight: 600; font-size: 13px; margin: 3px 0 8px; color: var(--ink); }
+    .funnel-step-metric { font-family: var(--font-mono); font-size: 17px; font-weight: 600; color: var(--ink); }
+    .funnel-step-note { font-size: 11.5px; color: var(--ink-3); margin-top: 4px; }
 
     /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     thead th {
-      text-align: left;
-      padding: 9px 12px;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-3);
-      background: var(--surface-subtle);
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
+      text-align: left; padding: 9px 12px; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3);
+      background: var(--surface-subtle); border-bottom: 1px solid var(--border); white-space: nowrap;
     }
-
     thead th.num { text-align: right; }
-
-    tbody td {
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border);
-      color: var(--ink-2);
-      vertical-align: middle;
-    }
-
+    tbody td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--ink-2); vertical-align: middle; }
     tbody tr:last-child td { border-bottom: none; }
-
-    tbody tr.clickable {
-      cursor: pointer;
-      transition: background 100ms ease;
-    }
-
-    tbody tr.clickable:hover {
-      background: #f8fafc;
-    }
+    tbody tr.clickable { cursor: pointer; transition: background 100ms ease; }
+    tbody tr.clickable:hover { background: #f8fafc; }
 
     /* Filter Bar */
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .input, .select {
-      height: 32px;
-      padding: 0 10px;
-      border: 1px solid var(--border-strong);
-      border-radius: 5px;
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 12.5px;
-      font-family: var(--font-sans);
+      height: 32px; padding: 0 10px; border: 1px solid var(--border-strong);
+      border-radius: 5px; background: var(--surface); color: var(--ink);
+      font-size: 12.5px; font-family: var(--font-sans);
     }
-
-    .input:focus, .select:focus {
-      outline: 2px solid #bfdbfe;
-      border-color: var(--accent);
-    }
-
-    .toggle-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      color: var(--ink-2);
-      cursor: pointer;
-      user-select: none;
-    }
+    .input:focus, .select:focus { outline: 2px solid #bfdbfe; border-color: var(--accent); }
+    .toggle-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); cursor: pointer; user-select: none; }
 
     /* Runtime Bars */
-    .bar-row {
-      margin-bottom: 12px;
-    }
+    .bar-row { margin-bottom: 12px; }
     .bar-row:last-child { margin-bottom: 0; }
-    .bar-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      margin-bottom: 4px;
-    }
-    .bar-track {
-      height: 7px;
-      background: var(--slate-bg);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: #334155;
-      border-radius: 4px;
-    }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+    .bar-track { height: 7px; background: var(--slate-bg); border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #334155; border-radius: 4px; }
 
     /* Merchant Selector Pills */
-    .merch-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .merch-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
     .merch-tab {
-      padding: 6px 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 5px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-2);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      padding: 6px 10px; border: 1px solid var(--border); background: var(--surface);
+      border-radius: 5px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-2);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
-
     .merch-tab:hover { border-color: var(--border-strong); color: var(--ink); }
-    .merch-tab.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      display: inline-block;
-    }
+    .merch-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
     .dot-red { background: #dc2626; }
     .dot-amber { background: #d97706; }
     .dot-green { background: #059669; }
 
     /* SVG Charts */
-    .chart-box {
-      width: 100%;
-      position: relative;
-    }
-    .chart-box svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .chart-legend {
-      display: flex;
-      gap: 16px;
-      font-size: 11.5px;
-      color: var(--ink-3);
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .legend-swatch {
-      width: 12px;
-      height: 3px;
-      border-radius: 2px;
-      display: inline-block;
-    }
+    .chart-box { width: 100%; position: relative; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+    .chart-legend { display: flex; gap: 16px; font-size: 11.5px; color: var(--ink-3); margin-top: 8px; flex-wrap: wrap; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-swatch { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
 
     /* Split-Pane Tickets */
-    .ticket-layout {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    .ticket-list {
-      max-height: calc(100vh - 140px);
-      overflow-y: auto;
-    }
-
-    .ticket-item {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-      transition: background 100ms ease;
-    }
-
+    .ticket-layout { display: grid; grid-template-columns: 380px 1fr; gap: 16px; align-items: start; }
+    .ticket-list { max-height: calc(100vh - 140px); overflow-y: auto; }
+    .ticket-item { padding: 12px 14px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 100ms ease; }
     .ticket-item:last-child { border-bottom: none; }
     .ticket-item:hover { background: var(--surface-subtle); }
-    .ticket-item.active {
-      background: var(--accent-soft);
-      border-left: 3px solid var(--accent);
-      padding-left: 11px;
-    }
+    .ticket-item.active { background: var(--accent-soft); border-left: 3px solid var(--accent); padding-left: 11px; }
+    .ticket-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .ticket-item-title { font-weight: 600; font-size: 12.5px; color: var(--ink); margin-bottom: 4px; }
+    .ticket-item-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); font-family: var(--font-mono); }
 
-    .ticket-item-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .ticket-item-title {
-      font-weight: 600;
-      font-size: 12.5px;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .ticket-item-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--ink-3);
-      font-family: var(--font-mono);
-    }
-
-    .ticket-detail {
-      padding: 20px 22px;
-    }
-
-    .detail-section {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .detail-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-3);
-      margin-bottom: 8px;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .ticket-detail { padding: 20px 22px; }
+    .detail-section { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .detail-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); margin-bottom: 8px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .tx-chip {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      padding: 4px 8px;
-      border-radius: 4px;
-      border: 1px solid #cbd5e1;
-      background: var(--surface-subtle);
-      color: var(--accent);
-      cursor: pointer;
+      font-family: var(--font-mono); font-size: 11.5px; padding: 4px 8px; border-radius: 4px;
+      border: 1px solid #cbd5e1; background: var(--surface-subtle); color: var(--accent); cursor: pointer;
     }
+    .tx-chip:hover { background: var(--accent-soft); border-color: var(--accent); }
 
-    .tx-chip:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .log-entry {
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      border-radius: 5px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      font-size: 12px;
-    }
+    .log-entry { border: 1px solid var(--border); background: var(--surface-subtle); border-radius: 5px; padding: 10px 12px; margin-bottom: 8px; font-size: 12px; }
     .log-entry:last-child { margin-bottom: 0; }
-    .log-entry-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-3);
-      margin-bottom: 5px;
-    }
-
-    .action-list {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--ink-2);
-    }
+    .log-entry-head { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); margin-bottom: 5px; }
+    .action-list { margin: 0; padding-left: 18px; color: var(--ink-2); }
     .action-list li { margin-bottom: 5px; }
 
-    /* Audit Slide-Over Drawer */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.28);
-      z-index: 40;
-      display: none;
+    /* Upload Workspace */
+    .upload-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .upload-slot {
+      border: 1px dashed var(--border-strong); border-radius: 6px; padding: 14px;
+      background: var(--surface-subtle); display: flex; flex-direction: column; gap: 6px;
     }
-    .drawer-backdrop.open { display: block; }
+    .upload-slot.loaded { border-style: solid; border-color: var(--green-border); background: var(--green-bg); }
+    .upload-slot-title { font-weight: 600; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; }
+    .upload-slot-hint { font-size: 11.5px; color: var(--ink-3); }
+    .upload-slot input[type="file"] { font-size: 12px; font-family: var(--font-mono); }
 
+    /* SQL & CLI Console */
+    .segmented { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 5px; overflow: hidden; }
+    .segmented button {
+      border: none; background: var(--surface); color: var(--ink-2);
+      padding: 6px 12px; font-size: 12px; font-weight: 500; cursor: pointer;
+    }
+    .segmented button.active { background: var(--ink); color: #fff; }
+
+    .sql-editor {
+      width: 100%; min-height: 126px; padding: 12px 14px;
+      background: var(--term-bg); color: var(--term-ink);
+      border: 1px solid var(--term-border); border-radius: 5px;
+      font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; resize: vertical;
+    }
+    .sql-editor:focus { outline: 2px solid #3b82f6; }
+
+    .terminal-box {
+      background: var(--term-bg); color: var(--term-ink);
+      border: 1px solid var(--term-border); border-radius: 5px;
+      font-family: var(--font-mono); font-size: 12px; line-height: 1.5;
+      display: flex; flex-direction: column;
+    }
+    .terminal-output {
+      padding: 14px; height: 340px; overflow-y: auto; white-space: pre-wrap; word-break: break-word;
+    }
+    .terminal-line-cmd { color: #93c5fd; font-weight: 600; margin-top: 8px; }
+    .terminal-line-err { color: #fca5a5; }
+    .terminal-line-muted { color: var(--term-muted); }
+    .terminal-input-row {
+      display: flex; align-items: center; gap: 8px;
+      border-top: 1px solid var(--term-border); padding: 9px 12px; background: #0b1120;
+    }
+    .terminal-prompt { color: #34d399; font-weight: 600; user-select: none; }
+    .terminal-input {
+      flex: 1; background: transparent; border: none; color: #f8fafc;
+      font-family: var(--font-mono); font-size: 12.5px; outline: none;
+    }
+
+    /* Audit Slide-Over Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.28); z-index: 40; display: none; }
+    .drawer-backdrop.open { display: block; }
     .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: min(560px, 95vw);
-      height: 100vh;
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      box-shadow: -8px 0 24px rgba(15, 23, 42, 0.08);
-      z-index: 50;
-      display: none;
-      flex-direction: column;
+      position: fixed; top: 0; right: 0; width: min(560px, 95vw); height: 100vh;
+      background: var(--surface); border-left: 1px solid var(--border);
+      box-shadow: -8px 0 24px rgba(15, 23, 42, 0.08); z-index: 50; display: none; flex-direction: column;
     }
     .drawer.open { display: flex; }
-
-    .drawer-header {
-      padding: 15px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .drawer-close {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 4px;
-      padding: 4px 10px;
-      font-size: 12px;
-      cursor: pointer;
-      color: var(--ink-2);
-    }
+    .drawer-header { padding: 15px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .drawer-close { border: 1px solid var(--border); background: var(--surface); border-radius: 4px; padding: 4px 10px; font-size: 12px; cursor: pointer; color: var(--ink-2); }
     .drawer-close:hover { background: var(--surface-subtle); color: var(--ink); }
+    .drawer-body { padding: 16px 18px 28px; overflow-y: auto; flex: 1; }
 
-    .drawer-body {
-      padding: 16px 18px 28px;
-      overflow-y: auto;
-      flex: 1;
-    }
-
-    .kv-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .kv-box {
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 9px 11px;
-      background: var(--surface-subtle);
-    }
-
-    .kv-k {
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-3);
-      margin-bottom: 2px;
-    }
-
-    .kv-v {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink);
-      word-break: break-all;
-    }
+    .kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kv-box { border: 1px solid var(--border); border-radius: 5px; padding: 9px 11px; background: var(--surface-subtle); }
+    .kv-k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3); margin-bottom: 2px; }
+    .kv-v { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--ink); word-break: break-all; }
 
     @media (max-width: 1080px) {
       .shell { grid-template-columns: 1fr; }
       .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
-      .kpi-grid, .funnel, .grid-2, .grid-3-2, .ticket-layout { grid-template-columns: 1fr; }
+      .kpi-grid, .funnel, .grid-2, .grid-3-2, .ticket-layout, .upload-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -778,7 +360,7 @@
       </div>
 
       <nav class="nav" aria-label="Workspace navigation">
-        <div class="nav-section">Workspace</div>
+        <div class="nav-section">Operations</div>
         <button class="nav-btn active" data-view="overview">
           <span>Overview</span>
           <span class="nav-count" id="nav-total-rows">—</span>
@@ -794,6 +376,16 @@
         <button class="nav-btn" data-view="tickets">
           <span>Investigation Tickets</span>
           <span class="nav-count" id="nav-ticket-count">—</span>
+        </button>
+
+        <div class="nav-section">Interactive Tools</div>
+        <button class="nav-btn" data-view="upload">
+          <span>Upload &amp; Reconcile</span>
+          <span class="nav-count" id="nav-upload-badge">CSV</span>
+        </button>
+        <button class="nav-btn" data-view="console">
+          <span>SQL &amp; CLI Console</span>
+          <span class="nav-count">&gt;_</span>
         </button>
 
         <div class="nav-section">Governance</div>
@@ -837,8 +429,8 @@
             <div class="card panel">
               <div class="panel-header">
                 <div>
-                  <h2 class="panel-title">60-Day Gross Payment Volume &amp; Flagged Exceptions</h2>
-                  <p class="panel-sub">Daily USD volume across all 8 merchants overlaid with actionable exception bursts (fee bug &amp; dropped SFTP batch).</p>
+                  <h2 class="panel-title">Daily Gross Payment Volume &amp; Flagged Exceptions</h2>
+                  <p class="panel-sub">Daily USD volume overlaid with actionable exception bursts.</p>
                 </div>
               </div>
               <div class="panel-body">
@@ -866,9 +458,7 @@
                   <p class="panel-sub">Exact classification output from <span class="mono">analytics.fct_payment_reconciliation</span>.</p>
                 </div>
               </div>
-              <div class="table-wrap">
-                <table id="table-status-breakdown"></table>
-              </div>
+              <div class="table-wrap"><table id="table-status-breakdown"></table></div>
             </div>
 
             <div class="card panel">
@@ -878,9 +468,7 @@
                   <p class="panel-sub">Volume, clearing latency, FX rounding count, and flagged exposure by merchant.</p>
                 </div>
               </div>
-              <div class="table-wrap">
-                <table id="table-merchants"></table>
-              </div>
+              <div class="table-wrap"><table id="table-merchants"></table></div>
             </div>
           </div>
         </section>
@@ -895,21 +483,15 @@
               </div>
               <div class="controls">
                 <input id="ledger-search" class="input mono" type="search" placeholder="Search ORD- / GTX- / SET-..." style="width: 210px;" />
-                <select id="ledger-status" class="select">
-                  <option value="ALL">All Statuses</option>
-                </select>
-                <select id="ledger-merchant" class="select">
-                  <option value="ALL">All Merchants</option>
-                </select>
+                <select id="ledger-status" class="select"><option value="ALL">All Statuses</option></select>
+                <select id="ledger-merchant" class="select"><option value="ALL">All Merchants</option></select>
                 <label class="toggle-label">
                   <input id="ledger-flagged-only" type="checkbox" checked />
                   Flagged only
                 </label>
               </div>
             </div>
-            <div class="table-wrap">
-              <table id="table-ledger"></table>
-            </div>
+            <div class="table-wrap"><table id="table-ledger"></table></div>
           </div>
         </section>
 
@@ -942,12 +524,10 @@
               <div class="panel-header">
                 <div>
                   <h2 class="panel-title">Detector Evaluation Benchmark</h2>
-                  <p class="panel-sub">Scored against <span class="mono">ground_truth_manifest.json</span> across 480 merchant-days.</p>
+                  <p class="panel-sub">Scored against <span class="mono">ground_truth_manifest.json</span> when available.</p>
                 </div>
               </div>
-              <div class="table-wrap">
-                <table id="table-eval-benchmark"></table>
-              </div>
+              <div class="table-wrap"><table id="table-eval-benchmark"></table></div>
             </div>
 
             <div class="card panel">
@@ -983,7 +563,113 @@
           </div>
         </section>
 
-        <!-- VIEW 5: ARCHITECTURE & DQ -->
+        <!-- VIEW 5: UPLOAD & RECONCILE (OPTION 2 LIVE BACKEND) -->
+        <section id="view-upload" class="view">
+          <div id="upload-mode-banner"></div>
+
+          <div class="card panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Run Real DuckDB + dbt Pipeline on Uploaded Files</h2>
+                <p class="panel-sub">Upload your own canonical payment extracts. The server executes full DuckDB ingestion, <span class="mono">dbt build</span> &amp; exact-balance tests, Isolation Forest, and grounded triage.</p>
+              </div>
+              <div class="controls">
+                <button class="btn btn-sm" id="btn-download-samples">Download 3-Order Sample Pack</button>
+                <button class="btn btn-sm" id="btn-reset-benchmark">Reset to 60-Day Benchmark</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="upload-grid">
+                <div class="upload-slot" id="slot-orders">
+                  <div class="upload-slot-title"><span>1. internal_orders.csv</span><span class="pill">Required</span></div>
+                  <div class="upload-slot-hint">Internal order ledger in UTC &amp; integer minor units.</div>
+                  <input type="file" id="file-orders" accept=".csv,text/csv" />
+                </div>
+                <div class="upload-slot" id="slot-webhooks">
+                  <div class="upload-slot-title"><span>2. gateway_webhooks.jsonl</span><span class="pill">Required</span></div>
+                  <div class="upload-slot-hint">Newline-delimited gateway capture/refund webhook events.</div>
+                  <input type="file" id="file-webhooks" accept=".jsonl,.json,text/plain" />
+                </div>
+                <div class="upload-slot" id="slot-settlements">
+                  <div class="upload-slot-title"><span>3. bank_settlements.csv</span><span class="pill">Required</span></div>
+                  <div class="upload-slot-hint">Daily bank settlement CSV with bank-local timestamps.</div>
+                  <input type="file" id="file-settlements" accept=".csv,text/csv" />
+                </div>
+                <div class="upload-slot" id="slot-logs">
+                  <div class="upload-slot-title"><span>4. supporting_logs.jsonl</span><span class="pill">Optional</span></div>
+                  <div class="upload-slot-hint">Operational / deploy / clearing logs for triage correlation.</div>
+                  <input type="file" id="file-logs" accept=".jsonl,.json,text/plain" />
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <button class="btn btn-primary" id="btn-run-upload">Run Live DuckDB + dbt Pipeline</button>
+                <span class="mono" style="font-size:12px; color:var(--ink-3);" id="upload-status-text"></span>
+              </div>
+              <div id="upload-result-banner" style="margin-top:14px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: SQL & CLI CONSOLE -->
+        <section id="view-console" class="view">
+          <div id="console-mode-banner"></div>
+
+          <div class="card panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Interactive DuckDB SQL Workbench &amp; Pipeline Console</h2>
+                <p class="panel-sub">Defense-in-depth sandbox: read-only SQL whitelist + DuckDB <span class="mono">enable_external_access=false</span> + allowlisted CLI commands.</p>
+              </div>
+              <div class="segmented" role="tablist">
+                <button class="active" id="tab-sql-mode">DuckDB SQL</button>
+                <button id="tab-cli-mode">Pipeline Terminal</button>
+              </div>
+            </div>
+
+            <!-- SQL WORKBENCH PANE -->
+            <div class="panel-body" id="pane-sql-mode">
+              <div class="chip-row" style="margin-bottom:10px;" id="sql-presets"></div>
+              <textarea id="sql-input" class="sql-editor" spellcheck="false">SELECT
+    reconciliation_status,
+    COUNT(*) AS tx_count,
+    ROUND(SUM(ABS(variance_usd_cents)) / 100.0, 2) AS abs_variance_usd
+FROM analytics.fct_payment_reconciliation
+GROUP BY reconciliation_status
+ORDER BY tx_count DESC;</textarea>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-top:10px; gap:12px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <button class="btn btn-primary" id="btn-run-sql">Run Query (Ctrl+Enter)</button>
+                  <span class="mono" style="font-size:12px; color:var(--ink-3);" id="sql-meta"></span>
+                </div>
+                <span class="pill pill-green">READ_ONLY · EXTERNAL_ACCESS=FALSE</span>
+              </div>
+              <div id="sql-error" style="margin-top:12px;"></div>
+              <div class="table-wrap" style="margin-top:12px; max-height:380px; overflow:auto; border:1px solid var(--border); border-radius:5px;" id="sql-results-wrap">
+                <table id="table-sql-results">
+                  <tbody><tr><td style="padding:16px; color:var(--ink-3);">Run a read-only SQL query against <span class="mono">raw.*</span> or <span class="mono">analytics.*</span> to inspect results.</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- PIPELINE TERMINAL PANE -->
+            <div class="panel-body" id="pane-cli-mode" style="display:none;">
+              <div class="chip-row" style="margin-bottom:10px;" id="cli-presets"></div>
+              <div class="terminal-box">
+                <div class="terminal-output" id="terminal-output">
+                  <div class="terminal-line-muted">PayRecon Ops — Allowlisted Pipeline Terminal (type 'help' to list commands)</div>
+                </div>
+                <div class="terminal-input-row">
+                  <span class="terminal-prompt">payrecon$</span>
+                  <input id="terminal-input" class="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="help | tables | dbt test | inspect ORD-0109440 | reconcile --seed 42" />
+                  <button class="btn btn-sm" id="btn-run-cli" style="background:#1e293b; color:#f8fafc; border-color:#334155;">Run</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: ARCHITECTURE & DQ -->
         <section id="view-architecture" class="view">
           <div class="card panel">
             <div class="panel-header">
@@ -995,12 +681,7 @@
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr>
-                    <th>Responsibility</th>
-                    <th>Layer</th>
-                    <th>Implementation</th>
-                    <th>Engineering Rationale</th>
-                  </tr>
+                  <tr><th>Responsibility</th><th>Layer</th><th>Implementation</th><th>Engineering Rationale</th></tr>
                 </thead>
                 <tbody>
                   <tr>
@@ -1031,7 +712,13 @@
                     <td><strong>Log Correlation &amp; Ticket Synthesis</strong></td>
                     <td><span class="pill pill-blue">Grounded LLM</span></td>
                     <td class="mono">agent.py + verify_ticket_citations</td>
-                    <td>Receives only the 0.6% flagged exceptions + anomaly clusters, queries read-only tools, and enforces 100% DuckDB ID verification.</td>
+                    <td>Receives only flagged exceptions + anomaly clusters, queries read-only tools, and enforces 100% DuckDB ID verification.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Interactive SQL &amp; CLI Sandbox</strong></td>
+                    <td><span class="pill pill-green">Defense-in-Depth</span></td>
+                    <td class="mono">console_engine.py</td>
+                    <td>Combines SQL statement allowlisting with DuckDB engine <span class="mono">enable_external_access=false</span> and zero shell execution.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1047,9 +734,7 @@
                 </div>
                 <span class="pill pill-green" id="dq-overall-pill">ALL PASSING</span>
               </div>
-              <div class="table-wrap">
-                <table id="table-dq-checks"></table>
-              </div>
+              <div class="table-wrap"><table id="table-dq-checks"></table></div>
             </div>
 
             <div class="card panel">
@@ -1062,33 +747,13 @@
               <div class="table-wrap">
                 <table>
                   <thead>
-                    <tr>
-                      <th>Bottleneck</th>
-                      <th>100x Failure Mode</th>
-                      <th>Production Fix</th>
-                    </tr>
+                    <tr><th>Bottleneck</th><th>100x Failure Mode</th><th>Production Fix</th></tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td><strong>DuckDB Full Refresh</strong></td>
-                      <td>Single-writer lock &amp; full rebuild OOM</td>
-                      <td>Incremental dbt models on BigQuery/Snowflake partitioned by <span class="mono">order_date_utc</span>.</td>
-                    </tr>
-                    <tr>
-                      <td><strong>Batch Webhook Dedup</strong></td>
-                      <td>Delayed capture detection for fulfillment</td>
-                      <td>Redis/DynamoDB edge idempotency cache + T+1 dbt audit backstop.</td>
-                    </tr>
-                    <tr>
-                      <td><strong>Stationary 14d Baseline</strong></td>
-                      <td>Holiday/weekend false positives</td>
-                      <td>STL seasonality decomposition + merchant-tier Empirical Bayes shrinkage.</td>
-                    </tr>
-                    <tr>
-                      <td><strong>Synchronous Log Scan</strong></td>
-                      <td>Linear JSONL scan &amp; LLM rate limits</td>
-                      <td>Indexed OpenSearch/Cloud Logging + async triage worker queue with HITL feedback.</td>
-                    </tr>
+                    <tr><td><strong>DuckDB Full Refresh</strong></td><td>Single-writer lock &amp; full rebuild OOM</td><td>Incremental dbt models on BigQuery/Snowflake partitioned by <span class="mono">order_date_utc</span>.</td></tr>
+                    <tr><td><strong>Batch Webhook Dedup</strong></td><td>Delayed capture detection for fulfillment</td><td>Redis/DynamoDB edge idempotency cache + T+1 dbt audit backstop.</td></tr>
+                    <tr><td><strong>Stationary 14d Baseline</strong></td><td>Holiday/weekend false positives</td><td>STL seasonality decomposition + merchant-tier Empirical Bayes shrinkage.</td></tr>
+                    <tr><td><strong>Synchronous Log Scan</strong></td><td>Linear JSONL scan &amp; LLM rate limits</td><td>Indexed OpenSearch/Cloud Logging + async triage worker queue with HITL feedback.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -1115,31 +780,19 @@
   <script id="dashboard-data" type="application/json">__DASHBOARD_DATA_JSON__</script>
   <script>
     (function () {
-      const DATA = JSON.parse(document.getElementById("dashboard-data").textContent);
-      const {
-        metrics,
-        daily_totals,
-        merchants,
-        merchant_series,
-        ledger_rows,
-        extra_transactions,
-        webhooks_by_order,
-        anomaly_alerts,
-        tickets,
-        dbt_quality_checks,
-      } = DATA;
-
-      // Index all available transactions for instant drawer lookup
-      const txIndex = new Map();
-      ledger_rows.forEach((r) => txIndex.set(r.order_id, r));
-      Object.values(extra_transactions || {}).forEach((r) => txIndex.set(r.order_id, r));
+      let DATA = JSON.parse(document.getElementById("dashboard-data").textContent);
+      let LIVE_SERVER = Boolean(DATA.server_meta && DATA.server_meta.live_server);
+      let txIndex = new Map();
+      let alertsByMerch = new Map();
+      let selectedMerchant = "";
+      let activeTicketId = null;
 
       const fmtInt = (n) => Number(n || 0).toLocaleString("en-US");
       const fmtUsd = (n) => {
         const val = Number(n || 0);
         return (val < 0 ? "-$" : "$") + Math.abs(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       };
-      const fmtCents = (c) => fmtUsd((Number(c || 0)) / 100);
+      const fmtCents = (c) => fmtUsd(Number(c || 0) / 100);
       const fmtPct = (v, digits = 2) => `${(Number(v || 0) * 100).toFixed(digits)}%`;
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
@@ -1158,180 +811,230 @@
         return `<span class="pill">P3</span>`;
       }
 
-      // 1. Header & Sidebar Metadata
-      const recon = metrics.reconciliation;
-      const anom = metrics.anomaly_detection;
-      const triage = metrics.triage_agent;
-      const evalEns = anom.evaluation ? anom.evaluation.ensemble : null;
+      function renderModeBanners() {
+        const label = DATA.server_meta?.active_source_label || "Static Snapshot";
+        const bannerHtml = LIVE_SERVER
+          ? `<div class="banner banner-green">
+               <span><strong>Live DuckDB + dbt Server Connected</strong> — Active dataset: <span class="mono">${esc(label)}</span></span>
+               <span class="pill pill-green">LIVE API</span>
+             </div>`
+          : `<div class="banner banner-amber">
+               <span><strong>Static Preview Mode (GitHub Pages / File)</strong> — Upload &amp; live SQL/CLI execution require the backend server. Start locally with <span class="mono">uv run python -m src.dashboard.server</span> or <span class="mono">docker run -p 8501:8501 payment-recon</span>.</span>
+               <span class="pill pill-amber">STATIC SNAPSHOT</span>
+             </div>`;
+        document.getElementById("upload-mode-banner").innerHTML = bannerHtml;
+        document.getElementById("console-mode-banner").innerHTML = bannerHtml;
+        document.getElementById("btn-run-upload").disabled = !LIVE_SERVER;
+        document.getElementById("btn-reset-benchmark").disabled = !LIVE_SERVER;
+        document.getElementById("btn-run-sql").disabled = !LIVE_SERVER;
+        document.getElementById("btn-run-cli").disabled = !LIVE_SERVER;
+      }
 
-      document.getElementById("nav-total-rows").textContent = fmtInt(recon.total_rows);
-      document.getElementById("nav-flagged-count").textContent = fmtInt(recon.flagged_rows);
-      document.getElementById("nav-alert-count").textContent = fmtInt(anom.alert_count);
-      document.getElementById("nav-ticket-count").textContent = fmtInt(triage.ticket_count);
+      function renderAll(nextData) {
+        DATA = nextData;
+        if (DATA.server_meta && DATA.server_meta.live_server) LIVE_SERVER = true;
 
-      document.getElementById("topbar-meta").textContent =
-        `${daily_totals.length}d window · ${merchants.length} merchants · ${fmtInt(recon.total_rows)} ledger rows · ${metrics.timings_sec.total_sec.toFixed(2)}s runtime`;
+        const {
+          metrics, daily_totals, merchants, merchant_series,
+          ledger_rows, extra_transactions, anomaly_alerts, tickets, dbt_quality_checks,
+        } = DATA;
 
-      document.getElementById("topbar-badges").innerHTML = `
-        <span class="pill ${recon.dbt_passed ? "pill-green" : "pill-red"}">dbt build: ${recon.dbt_passed ? "PASS" : "FAIL"}</span>
-        <span class="pill ${triage.all_citations_verified ? "pill-green" : "pill-red"}">Citations: ${triage.all_citations_verified ? "100% VERIFIED" : "UNVERIFIED"}</span>
-      `;
+        txIndex = new Map();
+        ledger_rows.forEach((r) => txIndex.set(r.order_id, r));
+        Object.values(extra_transactions || {}).forEach((r) => txIndex.set(r.order_id, r));
 
-      const dups = recon.duplicates_suppressed || {};
-      const dupTotal = (dups.EXACT_EVENT_ID_DUPLICATE || 0) + (dups.LOGICAL_RETRY_DUPLICATE || 0);
-      document.getElementById("sidebar-meta").innerHTML = `
-        <div class="meta-row"><span>Mode</span><span class="mono">${esc(triage.triage_mode)}</span></div>
-        <div class="meta-row"><span>Dups Suppressed</span><span class="mono">${fmtInt(dupTotal)}</span></div>
-        <div class="meta-row"><span>End-to-End</span><span class="mono">${metrics.timings_sec.total_sec.toFixed(2)}s</span></div>
-      `;
+        alertsByMerch = new Map();
+        anomaly_alerts.forEach((a) => {
+          if (!alertsByMerch.has(a.merchant_id)) alertsByMerch.set(a.merchant_id, []);
+          alertsByMerch.get(a.merchant_id).push(a);
+        });
 
-      // 2. Overview KPIs
-      document.getElementById("overview-kpis").innerHTML = `
-        <div class="card kpi-card">
-          <div class="kpi-label"><span>SQL Auto-Resolution Rate</span><span class="pill pill-green">Exact</span></div>
-          <div class="kpi-value">${recon.sql_resolution_rate_pct.toFixed(2)}%</div>
-          <div class="kpi-sub">${fmtInt(recon.resolved_rows)} of ${fmtInt(recon.total_rows)} rows closed deterministically</div>
-        </div>
-        <div class="card kpi-card">
-          <div class="kpi-label"><span>Flagged Financial Exposure</span><span class="pill pill-red">${fmtInt(recon.flagged_rows)} rows</span></div>
-          <div class="kpi-value">${fmtUsd(recon.flagged_variance_usd)}</div>
-          <div class="kpi-sub">Across missing/orphan settlements, fee bugs &amp; over-refunds</div>
-        </div>
-        <div class="card kpi-card">
-          <div class="kpi-label"><span>Anomaly False-Positive Rate</span><span class="pill pill-green">${evalEns ? `Recall ${fmtPct(evalEns.recall, 0)}` : "Live"}</span></div>
-          <div class="kpi-value">${evalEns ? fmtPct(evalEns.false_positive_rate, 2) : fmtInt(anom.alert_count)}</div>
-          <div class="kpi-sub">${evalEns ? `TP=${evalEns.tp}, FP=${evalEns.fp}, FN=${evalEns.fn} across ${anom.merchant_days_evaluated} merchant-days` : `Alerts across ${anom.merchant_days_evaluated} merchant-days`}</div>
-        </div>
-        <div class="card kpi-card">
-          <div class="kpi-label"><span>LLM Volume Reduction</span><span class="pill pill-blue">${triage.ticket_count} tickets</span></div>
-          <div class="kpi-value">${triage.llm_call_reduction_pct.toFixed(2)}%</div>
-          <div class="kpi-sub">${triage.total_cited_transactions} cited transaction IDs · 100% DuckDB-verified</div>
-        </div>
-      `;
+        selectedMerchant = merchants.some((m) => m.merchant_id === "MERCH_003")
+          ? "MERCH_003"
+          : (merchants[0]?.merchant_id || "");
+        activeTicketId = tickets[0]?.ticket_id || null;
 
-      // 3. Funnel Strip
-      document.getElementById("funnel-reduction-badge").textContent =
-        `${fmtInt(recon.total_rows)} rows → ${triage.ticket_count} tickets (${triage.llm_call_reduction_pct.toFixed(2)}% cut)`;
+        const recon = metrics.reconciliation;
+        const anom = metrics.anomaly_detection;
+        const triage = metrics.triage_agent;
+        const evalEns = anom.evaluation ? anom.evaluation.ensemble : null;
+        const dups = recon.duplicates_suppressed || {};
+        const dupTotal = (dups.EXACT_EVENT_ID_DUPLICATE || 0) + (dups.LOGICAL_RETRY_DUPLICATE || 0);
 
-      const rc = metrics.ingestion.row_counts;
-      document.getElementById("funnel-grid").innerHTML = `
-        <div class="funnel-step">
-          <div class="funnel-step-num">Stage 1 · Raw Multi-Source</div>
-          <div class="funnel-step-title">Messy Enterprise Extracts</div>
-          <div class="funnel-step-metric">${fmtInt(rc.internal_orders + rc.gateway_webhooks + rc.bank_settlements)}</div>
-          <div class="funnel-step-note">${fmtInt(rc.internal_orders)} orders · ${fmtInt(rc.gateway_webhooks)} webhooks · ${fmtInt(rc.bank_settlements)} settlements</div>
-        </div>
-        <div class="funnel-step">
-          <div class="funnel-step-num">Stage 2 · DuckDB + dbt</div>
-          <div class="funnel-step-title">Deterministic SQL Ledger</div>
-          <div class="funnel-step-metric">${fmtInt(recon.resolved_rows)} closed</div>
-          <div class="funnel-step-note">${fmtInt(dupTotal)} duplicate webhooks removed · ${fmtInt(recon.flagged_rows)} exceptions isolated</div>
-        </div>
-        <div class="funnel-step">
-          <div class="funnel-step-num">Stage 3 · Causal ML</div>
-          <div class="funnel-step-title">Statistical Drift Monitor</div>
-          <div class="funnel-step-metric">${fmtInt(anom.alert_count)} alerts</div>
-          <div class="funnel-step-note">14d trimmed z-score + Isolation Forest · ${evalEns ? `F1 ${evalEns.f1.toFixed(3)}` : "live scoring"}</div>
-        </div>
-        <div class="funnel-step" style="border-color:#bfdbfe; background:#f8fbff;">
-          <div class="funnel-step-num" style="color:var(--accent);">Stage 4 · Grounded Agent</div>
-          <div class="funnel-step-title">Verified Ops Tickets</div>
-          <div class="funnel-step-metric">${fmtInt(triage.ticket_count)} tickets</div>
-          <div class="funnel-step-note">Read-only DuckDB/log tools · Zero hallucinated IDs</div>
-        </div>
-      `;
+        document.getElementById("nav-total-rows").textContent = fmtInt(recon.total_rows);
+        document.getElementById("nav-flagged-count").textContent = fmtInt(recon.flagged_rows);
+        document.getElementById("nav-alert-count").textContent = fmtInt(anom.alert_count);
+        document.getElementById("nav-ticket-count").textContent = fmtInt(triage.ticket_count);
 
-      // 4. Runtime Bars
-      const timings = metrics.timings_sec;
-      document.getElementById("total-runtime-pill").textContent = `Total ${timings.total_sec.toFixed(2)}s`;
-      const stages = [
-        { label: "1. Ingestion (CSV / JSONL)", sec: timings.ingestion_sec },
-        { label: "2. DuckDB + dbt Build & DQ Tests", sec: timings.reconciliation_dbt_sec },
-        { label: "3. Statistical Anomaly Detection", sec: timings.anomaly_detection_sec },
-        { label: "4. Grounded Triage & Citation Verification", sec: timings.triage_agent_sec },
-      ];
-      const maxSec = Math.max(...stages.map((s) => s.sec), 0.1);
-      document.getElementById("runtime-bars").innerHTML = stages
-        .map(
-          (s) => `
+        const srcLabel = DATA.server_meta?.active_source_label || "Static Snapshot";
+        document.getElementById("topbar-meta").textContent =
+          `${srcLabel} · ${daily_totals.length}d · ${merchants.length} merchants · ${fmtInt(recon.total_rows)} rows · ${metrics.timings_sec.total_sec.toFixed(2)}s`;
+
+        document.getElementById("topbar-badges").innerHTML = `
+          <span class="pill ${LIVE_SERVER ? "pill-blue" : ""}">${LIVE_SERVER ? "LIVE SERVER" : "STATIC"}</span>
+          <span class="pill ${recon.dbt_passed ? "pill-green" : "pill-red"}">dbt: ${recon.dbt_passed ? "PASS" : "FAIL"}</span>
+          <span class="pill ${triage.all_citations_verified ? "pill-green" : "pill-red"}">Citations: ${triage.all_citations_verified ? "100%" : "CHECK"}</span>
+        `;
+
+        document.getElementById("sidebar-meta").innerHTML = `
+          <div class="meta-row"><span>Triage</span><span class="mono">${esc(triage.triage_mode)}</span></div>
+          <div class="meta-row"><span>Dups Cut</span><span class="mono">${fmtInt(dupTotal)}</span></div>
+          <div class="meta-row"><span>Runtime</span><span class="mono">${metrics.timings_sec.total_sec.toFixed(2)}s</span></div>
+        `;
+
+        // KPIs
+        document.getElementById("overview-kpis").innerHTML = `
+          <div class="card kpi-card">
+            <div class="kpi-label"><span>SQL Auto-Resolution Rate</span><span class="pill pill-green">Exact</span></div>
+            <div class="kpi-value">${recon.sql_resolution_rate_pct.toFixed(2)}%</div>
+            <div class="kpi-sub">${fmtInt(recon.resolved_rows)} of ${fmtInt(recon.total_rows)} rows closed deterministically</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label"><span>Flagged Financial Exposure</span><span class="pill pill-red">${fmtInt(recon.flagged_rows)} rows</span></div>
+            <div class="kpi-value">${fmtUsd(recon.flagged_variance_usd)}</div>
+            <div class="kpi-sub">Across missing/orphan settlements, fee bugs &amp; over-refunds</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label"><span>Anomaly False-Positive Rate</span><span class="pill pill-green">${evalEns ? `Recall ${fmtPct(evalEns.recall, 0)}` : "Live"}</span></div>
+            <div class="kpi-value">${evalEns ? fmtPct(evalEns.false_positive_rate, 2) : fmtInt(anom.alert_count)}</div>
+            <div class="kpi-sub">${evalEns ? `TP=${evalEns.tp}, FP=${evalEns.fp}, FN=${evalEns.fn} across ${anom.merchant_days_evaluated} merchant-days` : `Alerts across ${anom.merchant_days_evaluated} merchant-days`}</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label"><span>LLM Volume Reduction</span><span class="pill pill-blue">${triage.ticket_count} tickets</span></div>
+            <div class="kpi-value">${triage.llm_call_reduction_pct.toFixed(2)}%</div>
+            <div class="kpi-sub">${triage.total_cited_transactions} cited transaction IDs · 100% DuckDB-verified</div>
+          </div>
+        `;
+
+        // Funnel
+        const rc = metrics.ingestion.row_counts;
+        document.getElementById("funnel-reduction-badge").textContent =
+          `${fmtInt(recon.total_rows)} rows → ${triage.ticket_count} tickets (${triage.llm_call_reduction_pct.toFixed(2)}% cut)`;
+        document.getElementById("funnel-grid").innerHTML = `
+          <div class="funnel-step">
+            <div class="funnel-step-num">Stage 1 · Raw Multi-Source</div>
+            <div class="funnel-step-title">Messy Enterprise Extracts</div>
+            <div class="funnel-step-metric">${fmtInt(rc.internal_orders + rc.gateway_webhooks + rc.bank_settlements)}</div>
+            <div class="funnel-step-note">${fmtInt(rc.internal_orders)} orders · ${fmtInt(rc.gateway_webhooks)} webhooks · ${fmtInt(rc.bank_settlements)} settlements</div>
+          </div>
+          <div class="funnel-step">
+            <div class="funnel-step-num">Stage 2 · DuckDB + dbt</div>
+            <div class="funnel-step-title">Deterministic SQL Ledger</div>
+            <div class="funnel-step-metric">${fmtInt(recon.resolved_rows)} closed</div>
+            <div class="funnel-step-note">${fmtInt(dupTotal)} duplicate webhooks removed · ${fmtInt(recon.flagged_rows)} exceptions isolated</div>
+          </div>
+          <div class="funnel-step">
+            <div class="funnel-step-num">Stage 3 · Causal ML</div>
+            <div class="funnel-step-title">Statistical Drift Monitor</div>
+            <div class="funnel-step-metric">${fmtInt(anom.alert_count)} alerts</div>
+            <div class="funnel-step-note">14d trimmed z-score + Isolation Forest · ${evalEns ? `F1 ${evalEns.f1.toFixed(3)}` : "live scoring"}</div>
+          </div>
+          <div class="funnel-step" style="border-color:#bfdbfe; background:#f8fbff;">
+            <div class="funnel-step-num" style="color:var(--accent);">Stage 4 · Grounded Agent</div>
+            <div class="funnel-step-title">Verified Ops Tickets</div>
+            <div class="funnel-step-metric">${fmtInt(triage.ticket_count)} tickets</div>
+            <div class="funnel-step-note">Read-only DuckDB/log tools · Zero hallucinated IDs</div>
+          </div>
+        `;
+
+        // Runtime Bars
+        const timings = metrics.timings_sec;
+        document.getElementById("total-runtime-pill").textContent = `Total ${timings.total_sec.toFixed(2)}s`;
+        const stages = [
+          { label: "1. Ingestion (CSV / JSONL)", sec: timings.ingestion_sec },
+          { label: "2. DuckDB + dbt Build & DQ Tests", sec: timings.reconciliation_dbt_sec },
+          { label: "3. Statistical Anomaly Detection", sec: timings.anomaly_detection_sec },
+          { label: "4. Grounded Triage & Citation Verification", sec: timings.triage_agent_sec },
+        ];
+        const maxSec = Math.max(...stages.map((s) => s.sec), 0.1);
+        document.getElementById("runtime-bars").innerHTML = stages.map((s) => `
           <div class="bar-row">
             <div class="bar-meta">
               <span>${esc(s.label)}</span>
-              <span class="mono">${s.sec.toFixed(2)}s (${((s.sec / timings.total_sec) * 100).toFixed(0)}%)</span>
+              <span class="mono">${s.sec.toFixed(2)}s (${timings.total_sec > 0 ? ((s.sec / timings.total_sec) * 100).toFixed(0) : 0}%)</span>
             </div>
-            <div class="bar-track">
-              <div class="bar-fill" style="width:${Math.max(3, (s.sec / maxSec) * 100).toFixed(1)}%"></div>
-            </div>
-          </div>`
-        )
-        .join("");
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(3, (s.sec / maxSec) * 100).toFixed(1)}%"></div></div>
+          </div>
+        `).join("");
 
-      // 5. Status Breakdown Table
-      const statusEntries = Object.entries(recon.status_breakdown);
-      document.getElementById("table-status-breakdown").innerHTML = `
-        <thead>
-          <tr>
-            <th>Status</th>
-            <th class="num">Rows</th>
-            <th class="num">Share</th>
-            <th class="num">Abs. Variance</th>
-            <th>LLM Triage</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${statusEntries
-            .map(([st, info]) => {
+        // Status Breakdown
+        document.getElementById("table-status-breakdown").innerHTML = `
+          <thead><tr><th>Status</th><th class="num">Rows</th><th class="num">Share</th><th class="num">Abs. Variance</th><th>LLM Triage</th></tr></thead>
+          <tbody>
+            ${Object.entries(recon.status_breakdown).map(([st, info]) => {
               const routed = st !== "MATCHED" && st !== "MATCHED_WITH_ROUNDING_TOLERANCE";
-              return `
-                <tr>
-                  <td>${statusPill(st)}</td>
-                  <td class="num mono">${fmtInt(info.count)}</td>
-                  <td class="num mono">${((info.count / recon.total_rows) * 100).toFixed(2)}%</td>
-                  <td class="num mono">${fmtUsd(info.abs_variance_usd)}</td>
-                  <td>${routed ? `<span class="pill pill-red">Yes</span>` : `<span class="pill">No</span>`}</td>
-                </tr>`;
-            })
-            .join("")}
-        </tbody>
-      `;
+              return `<tr>
+                <td>${statusPill(st)}</td>
+                <td class="num mono">${fmtInt(info.count)}</td>
+                <td class="num mono">${recon.total_rows ? ((info.count / recon.total_rows) * 100).toFixed(2) : "0.00"}%</td>
+                <td class="num mono">${fmtUsd(info.abs_variance_usd)}</td>
+                <td>${routed ? `<span class="pill pill-red">Yes</span>` : `<span class="pill">No</span>`}</td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        `;
 
-      // 6. Merchants Summary Table
-      document.getElementById("table-merchants").innerHTML = `
-        <thead>
-          <tr>
-            <th>Merchant</th>
-            <th>Region / CCY</th>
-            <th class="num">Orders</th>
-            <th class="num">Volume</th>
-            <th class="num">Avg Lag</th>
-            <th class="num">Flagged</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${merchants
-            .map(
-              (m) => `
-              <tr>
-                <td class="mono" style="font-weight:600; color:var(--ink);">${esc(m.merchant_id)}</td>
-                <td class="mono">${esc(m.region)} · ${esc(m.currency)}</td>
-                <td class="num mono">${fmtInt(m.total_orders)}</td>
-                <td class="num mono">${fmtUsd(m.gross_volume_usd)}</td>
-                <td class="num mono">${Number(m.avg_lag_hours || 0).toFixed(1)}h</td>
-                <td class="num">${m.flagged_count > 0 ? `<span class="pill pill-red">${m.flagged_count}</span>` : `<span class="pill pill-green">0</span>`}</td>
-              </tr>`
-            )
-            .join("")}
-        </tbody>
-      `;
+        // Merchants Table
+        document.getElementById("table-merchants").innerHTML = `
+          <thead><tr><th>Merchant</th><th>Region / CCY</th><th class="num">Orders</th><th class="num">Volume</th><th class="num">Avg Lag</th><th class="num">Flagged</th></tr></thead>
+          <tbody>
+            ${merchants.map((m) => `<tr>
+              <td class="mono" style="font-weight:600; color:var(--ink);">${esc(m.merchant_id)}</td>
+              <td class="mono">${esc(m.region)} · ${esc(m.currency)}</td>
+              <td class="num mono">${fmtInt(m.total_orders)}</td>
+              <td class="num mono">${fmtUsd(m.gross_volume_usd)}</td>
+              <td class="num mono">${Number(m.avg_lag_hours || 0).toFixed(1)}h</td>
+              <td class="num">${m.flagged_count > 0 ? `<span class="pill pill-red">${m.flagged_count}</span>` : `<span class="pill pill-green">0</span>`}</td>
+            </tr>`).join("")}
+          </tbody>
+        `;
 
-      // 7. Overview Volume & Exception SVG Chart
+        renderOverviewChart();
+
+        // Populate Ledger Filter Selects
+        const statusSel = document.getElementById("ledger-status");
+        const merchSel = document.getElementById("ledger-merchant");
+        statusSel.innerHTML = `<option value="ALL">All Statuses</option>` +
+          [...new Set(ledger_rows.map((r) => r.reconciliation_status))].sort()
+            .map((st) => `<option value="${esc(st)}">${esc(st)}</option>`).join("");
+        merchSel.innerHTML = `<option value="ALL">All Merchants</option>` +
+          merchants.map((m) => `<option value="${esc(m.merchant_id)}">${esc(m.merchant_id)} (${esc(m.region)})</option>`).join("");
+        renderLedger();
+
+        // Anomaly View
+        renderMerchantSelector();
+        renderMerchantCharts();
+        renderEvalAndAlerts();
+
+        // Tickets View
+        document.getElementById("ticket-queue-sub").textContent = `${tickets.length} grounded tickets · 100% DuckDB-verified citations`;
+        renderTickets();
+
+        // DQ Table
+        document.getElementById("table-dq-checks").innerHTML = `
+          <thead><tr><th>Test Name</th><th>Category</th><th>Invariant</th><th>Status</th></tr></thead>
+          <tbody>
+            ${dbt_quality_checks.map((c) => `<tr>
+              <td class="mono" style="font-weight:600; color:var(--ink);">${esc(c.name)}</td>
+              <td>${esc(c.category)}</td>
+              <td>${esc(c.rule)}</td>
+              <td><span class="pill ${c.status === "PASS" ? "pill-green" : "pill-red"}">${esc(c.status)}</span></td>
+            </tr>`).join("")}
+          </tbody>
+        `;
+
+        renderModeBanners();
+      }
+
       function renderOverviewChart() {
+        const daily_totals = DATA.daily_totals;
         const W = 740, H = 220, padL = 52, padR = 44, padT = 16, padB = 30;
-        const innerW = W - padL - padR;
-        const innerH = H - padT - padB;
+        const innerW = W - padL - padR, innerH = H - padT - padB;
         const n = daily_totals.length;
-        if (!n) return;
-
+        if (!n) {
+          document.getElementById("chart-overview-volume").innerHTML = `<p style="color:var(--ink-3);">No daily rows available.</p>`;
+          return;
+        }
         const maxVol = Math.max(...daily_totals.map((d) => d.gross_volume_usd), 1);
         const maxExc = Math.max(...daily_totals.map((d) => d.discrepancy_count), 5);
         const x = (i) => padL + (n === 1 ? innerW / 2 : (i / (n - 1)) * innerW);
@@ -1340,34 +1043,29 @@
 
         const linePts = daily_totals.map((d, i) => `${x(i).toFixed(1)},${yVol(d.gross_volume_usd).toFixed(1)}`).join(" ");
         const areaPts = `${padL},${padT + innerH} ${linePts} ${(padL + innerW).toFixed(1)},${padT + innerH}`;
-
         const gridLines = [0, 0.33, 0.66, 1].map((f) => {
           const val = maxVol * 1.12 * f;
           const yy = padT + innerH - f * innerH;
-          return `
-            <line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="2,3" />
-            <text x="${padL - 8}" y="${(yy + 3).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10" font-family="ui-monospace, monospace">$${Math.round(val / 1000)}k</text>
-          `;
+          const lbl = val >= 1000 ? `$${Math.round(val / 1000)}k` : `$${Math.round(val)}`;
+          return `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="2,3" />
+                  <text x="${padL - 8}" y="${(yy + 3).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10" font-family="ui-monospace, monospace">${lbl}</text>`;
         }).join("");
 
         const excBars = daily_totals.map((d, i) => {
           if (!d.discrepancy_count) return "";
-          const bx = x(i) - 3;
-          const by = yExc(d.discrepancy_count);
-          const bh = Math.max(2, padT + innerH - by);
+          const bx = x(i) - 3, by = yExc(d.discrepancy_count), bh = Math.max(2, padT + innerH - by);
           return `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="6" height="${bh.toFixed(1)}" rx="1.5" fill="#dc2626" opacity="0.82"><title>${d.metric_date}: ${d.discrepancy_count} exceptions (${fmtUsd(d.net_unreconciled_usd)})</title></rect>`;
         }).join("");
 
-        const tickIdxs = [0, Math.floor(n * 0.25), Math.floor(n * 0.5), Math.floor(n * 0.75), n - 1];
-        const xTicks = [...new Set(tickIdxs)].map((idx) => `
-          <text x="${x(idx).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#64748b" font-size="10" font-family="ui-monospace, monospace">${daily_totals[idx].metric_date.slice(5)}</text>
-        `).join("");
+        const tickIdxs = [...new Set([0, Math.floor(n * 0.25), Math.floor(n * 0.5), Math.floor(n * 0.75), n - 1])];
+        const xTicks = tickIdxs.map((idx) =>
+          `<text x="${x(idx).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#64748b" font-size="10" font-family="ui-monospace, monospace">${daily_totals[idx].metric_date.slice(5)}</text>`
+        ).join("");
 
         document.getElementById("chart-overview-volume").innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="60-day payment volume and exception spikes">
+          <svg viewBox="0 0 ${W} ${H}">
             ${gridLines}
-            <polygon points="${areaPts}" fill="#1e40af" opacity="0.08" />
-            <polyline points="${linePts}" fill="none" stroke="#1e40af" stroke-width="1.8" />
+            ${n > 1 ? `<polygon points="${areaPts}" fill="#1e40af" opacity="0.08" /><polyline points="${linePts}" fill="none" stroke="#1e40af" stroke-width="1.8" />` : `<circle cx="${x(0)}" cy="${yVol(daily_totals[0].gross_volume_usd)}" r="4" fill="#1e40af" />`}
             ${excBars}
             <line x1="${padL}" y1="${padT + innerH}" x2="${W - padR}" y2="${padT + innerH}" stroke="#cbd5e1" />
             ${xTicks}
@@ -1379,34 +1077,14 @@
           </div>
         `;
       }
-      renderOverviewChart();
-
-      // 8. Reconciliation Ledger Filterable Table
-      const statusSel = document.getElementById("ledger-status");
-      const merchSel = document.getElementById("ledger-merchant");
-      const searchInp = document.getElementById("ledger-search");
-      const flaggedChk = document.getElementById("ledger-flagged-only");
-
-      [...new Set(ledger_rows.map((r) => r.reconciliation_status))].sort().forEach((st) => {
-        const opt = document.createElement("option");
-        opt.value = st;
-        opt.textContent = st;
-        statusSel.appendChild(opt);
-      });
-      merchants.forEach((m) => {
-        const opt = document.createElement("option");
-        opt.value = m.merchant_id;
-        opt.textContent = `${m.merchant_id} (${m.region})`;
-        merchSel.appendChild(opt);
-      });
 
       function renderLedger() {
-        const q = searchInp.value.trim().toLowerCase();
-        const st = statusSel.value;
-        const merch = merchSel.value;
-        const flaggedOnly = flaggedChk.checked;
+        const q = document.getElementById("ledger-search").value.trim().toLowerCase();
+        const st = document.getElementById("ledger-status").value;
+        const merch = document.getElementById("ledger-merchant").value;
+        const flaggedOnly = document.getElementById("ledger-flagged-only").checked;
 
-        const filtered = ledger_rows.filter((r) => {
+        const filtered = DATA.ledger_rows.filter((r) => {
           if (flaggedOnly && !r.requires_llm_triage) return false;
           if (st !== "ALL" && r.reconciliation_status !== st) return false;
           if (merch !== "ALL" && r.merchant_id !== merch) return false;
@@ -1418,24 +1096,11 @@
         });
 
         document.getElementById("table-ledger").innerHTML = `
-          <thead>
-            <tr>
-              <th>Order ID</th>
-              <th>Date (UTC)</th>
-              <th>Merchant</th>
-              <th>Status</th>
-              <th class="num">Expected Net</th>
-              <th class="num">Bank Settled</th>
-              <th class="num">Variance</th>
-              <th class="num">Lag (h)</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Order ID</th><th>Date (UTC)</th><th>Merchant</th><th>Status</th><th class="num">Expected Net</th><th class="num">Bank Settled</th><th class="num">Variance</th><th class="num">Lag (h)</th></tr></thead>
           <tbody>
             ${filtered.length === 0
               ? `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--ink-3);">No transactions match the current filter.</td></tr>`
-              : filtered
-                  .map(
-                    (r) => `
+              : filtered.map((r) => `
                 <tr class="clickable" data-order-id="${esc(r.order_id)}">
                   <td class="mono" style="color:var(--accent); font-weight:600;">${esc(r.order_id)}</td>
                   <td class="mono">${esc(r.metric_date)}</td>
@@ -1445,49 +1110,23 @@
                   <td class="num mono">${fmtCents(r.bank_settled_net_usd_cents)}</td>
                   <td class="num mono" style="font-weight:600; color:${r.variance_usd_cents !== 0 ? "var(--red)" : "var(--ink-2)"};">${fmtCents(r.variance_usd_cents)}</td>
                   <td class="num mono">${r.settlement_lag_hours != null ? Number(r.settlement_lag_hours).toFixed(1) : "—"}</td>
-                </tr>`
-                  )
-                  .join("")}
+                </tr>`).join("")}
           </tbody>
         `;
-
         document.querySelectorAll("#table-ledger tr.clickable").forEach((tr) => {
           tr.addEventListener("click", () => openAuditDrawer(tr.dataset.orderId));
         });
       }
 
-      [searchInp, statusSel, merchSel, flaggedChk].forEach((el) =>
-        el.addEventListener("input", renderLedger)
-      );
-      flaggedChk.addEventListener("change", renderLedger);
-      renderLedger();
-
-      // 9. Anomaly Monitor View
-      const alertsByMerch = new Map();
-      anomaly_alerts.forEach((a) => {
-        if (!alertsByMerch.has(a.merchant_id)) alertsByMerch.set(a.merchant_id, []);
-        alertsByMerch.get(a.merchant_id).push(a);
-      });
-
-      let selectedMerchant = merchants.some((m) => m.merchant_id === "MERCH_003")
-        ? "MERCH_003"
-        : (merchants[0]?.merchant_id || "");
-
       function renderMerchantSelector() {
         const container = document.getElementById("merchant-selector");
-        container.innerHTML = merchants
-          .map((m) => {
-            const count = (alertsByMerch.get(m.merchant_id) || []).length;
-            const dotCls = count >= 3 ? "dot-red" : count > 0 ? "dot-amber" : "dot-green";
-            return `
-              <button class="merch-tab ${m.merchant_id === selectedMerchant ? "active" : ""}" data-merch="${esc(m.merchant_id)}">
-                <span class="dot ${dotCls}"></span>
-                <span>${esc(m.merchant_id)}</span>
-                <span style="opacity:0.7;">${esc(m.region)}</span>
-              </button>`;
-          })
-          .join("");
-
+        container.innerHTML = DATA.merchants.map((m) => {
+          const count = (alertsByMerch.get(m.merchant_id) || []).length;
+          const dotCls = count >= 3 ? "dot-red" : count > 0 ? "dot-amber" : "dot-green";
+          return `<button class="merch-tab ${m.merchant_id === selectedMerchant ? "active" : ""}" data-merch="${esc(m.merchant_id)}">
+            <span class="dot ${dotCls}"></span><span>${esc(m.merchant_id)}</span><span style="opacity:0.7;">${esc(m.region)}</span>
+          </button>`;
+        }).join("");
         container.querySelectorAll(".merch-tab").forEach((btn) => {
           btn.addEventListener("click", () => {
             selectedMerchant = btn.dataset.merch;
@@ -1499,44 +1138,33 @@
 
       function renderLineChart(elId, rows, valueKey, baseKey, alertDates, yUnit, color) {
         const W = 540, H = 200, padL = 46, padR = 16, padT = 16, padB = 28;
-        const innerW = W - padL - padR;
-        const innerH = H - padT - padB;
+        const innerW = W - padL - padR, innerH = H - padT - padB;
         const n = rows.length;
-        if (!n) return;
-
-        const maxVal = Math.max(
-          ...rows.map((r) => Math.max(Number(r[valueKey] || 0), Number(r[baseKey] || 0))),
-          yUnit === "%" ? 0.12 : 40
-        );
+        if (!n) {
+          document.getElementById(elId).innerHTML = `<p style="color:var(--ink-3);">Insufficient history for this merchant.</p>`;
+          return;
+        }
+        const maxVal = Math.max(...rows.map((r) => Math.max(Number(r[valueKey] || 0), Number(r[baseKey] || 0))), yUnit === "%" ? 0.12 : 40);
         const yMax = maxVal * 1.15;
         const x = (i) => padL + (n === 1 ? innerW / 2 : (i / (n - 1)) * innerW);
         const y = (v) => padT + innerH - (Number(v || 0) / yMax) * innerH;
-
         const obsPts = rows.map((r, i) => `${x(i).toFixed(1)},${y(r[valueKey]).toFixed(1)}`).join(" ");
-        const basePts = rows
-          .map((r, i) => (i >= 7 ? `${x(i).toFixed(1)},${y(r[baseKey]).toFixed(1)}` : null))
-          .filter(Boolean)
-          .join(" ");
+        const basePts = rows.map((r, i) => (i >= 7 ? `${x(i).toFixed(1)},${y(r[baseKey]).toFixed(1)}` : null)).filter(Boolean).join(" ");
 
         const gridLines = [0, 0.5, 1].map((f) => {
-          const val = yMax * f;
-          const yy = padT + innerH - f * innerH;
+          const val = yMax * f, yy = padT + innerH - f * innerH;
           const label = yUnit === "%" ? `${(val * 100).toFixed(0)}%` : `${Math.round(val)}h`;
-          return `
-            <line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="2,3" />
-            <text x="${padL - 7}" y="${(yy + 3).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10" font-family="ui-monospace, monospace">${label}</text>
-          `;
+          return `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="2,3" />
+                  <text x="${padL - 7}" y="${(yy + 3).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10" font-family="ui-monospace, monospace">${label}</text>`;
         }).join("");
 
-        const markers = rows
-          .map((r, i) => {
-            if (!alertDates.has(r.metric_date)) return "";
-            const valFmt = yUnit === "%" ? fmtPct(r[valueKey], 1) : `${Number(r[valueKey]).toFixed(1)}h`;
-            return `<circle cx="${x(i).toFixed(1)}" cy="${y(r[valueKey]).toFixed(1)}" r="4.2" fill="#dc2626" stroke="#fff" stroke-width="1.5"><title>${r.metric_date}: ${valFmt} (flagged anomaly)</title></circle>`;
-          })
-          .join("");
+        const markers = rows.map((r, i) => {
+          if (!alertDates.has(r.metric_date)) return "";
+          const valFmt = yUnit === "%" ? fmtPct(r[valueKey], 1) : `${Number(r[valueKey]).toFixed(1)}h`;
+          return `<circle cx="${x(i).toFixed(1)}" cy="${y(r[valueKey]).toFixed(1)}" r="4.2" fill="#dc2626" stroke="#fff" stroke-width="1.5"><title>${r.metric_date}: ${valFmt} (flagged)</title></circle>`;
+        }).join("");
 
-        const ticks = [0, Math.floor(n / 2), n - 1].map((idx) =>
+        const ticks = [...new Set([0, Math.floor(n / 2), n - 1])].map((idx) =>
           `<text x="${x(idx).toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="#64748b" font-size="10" font-family="ui-monospace, monospace">${rows[idx].metric_date.slice(5)}</text>`
         ).join("");
 
@@ -1544,7 +1172,7 @@
           <svg viewBox="0 0 ${W} ${H}">
             ${gridLines}
             ${basePts ? `<polyline points="${basePts}" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" />` : ""}
-            <polyline points="${obsPts}" fill="none" stroke="${color}" stroke-width="1.8" />
+            ${n > 1 ? `<polyline points="${obsPts}" fill="none" stroke="${color}" stroke-width="1.8" />` : `<circle cx="${x(0)}" cy="${y(rows[0][valueKey])}" r="4" fill="${color}" />`}
             ${markers}
             <line x1="${padL}" y1="${padT + innerH}" x2="${W - padR}" y2="${padT + innerH}" stroke="#cbd5e1" />
             ${ticks}
@@ -1558,121 +1186,84 @@
       }
 
       function renderMerchantCharts() {
-        const rows = merchant_series.filter((r) => r.merchant_id === selectedMerchant);
+        const rows = DATA.merchant_series.filter((r) => r.merchant_id === selectedMerchant);
         const mAlerts = alertsByMerch.get(selectedMerchant) || [];
         const refundAlertDates = new Set(mAlerts.filter((a) => a.anomaly_type === "REFUND_RATE_SPIKE").map((a) => a.metric_date));
         const lagAlertDates = new Set(mAlerts.filter((a) => a.anomaly_type === "SETTLEMENT_DELAY_DRIFT").map((a) => a.metric_date));
-
         document.getElementById("refund-chart-label").textContent = `${selectedMerchant} · Daily Refund Rate vs. 14d Causal Baseline`;
         document.getElementById("lag-chart-label").textContent = `${selectedMerchant} · Daily Settlement Lag (Hours) vs. 14d Causal Baseline`;
-
         renderLineChart("chart-merchant-refund", rows, "refund_rate", "refund_baseline", refundAlertDates, "%", "#1e40af");
         renderLineChart("chart-merchant-lag", rows, "avg_settlement_lag_hours", "lag_baseline", lagAlertDates, "h", "#0f766e");
       }
 
-      renderMerchantSelector();
-      renderMerchantCharts();
+      function renderEvalAndAlerts() {
+        const anom = DATA.metrics.anomaly_detection;
+        if (anom.evaluation) {
+          const ev = anom.evaluation;
+          const models = [
+            { name: "Ensemble (Causal Trimmed Z + iForest)", data: ev.ensemble, primary: true },
+            { name: "Causal Trimmed Rolling Z-Score Only", data: ev.rolling_zscore_only, primary: false },
+            { name: "Raw Isolation Forest (contamination=0.04)", data: ev.isolation_forest_raw, primary: false },
+          ];
+          document.getElementById("table-eval-benchmark").innerHTML = `
+            <thead><tr><th>Detector</th><th class="num">TP / FP / FN</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">FPR</th></tr></thead>
+            <tbody>
+              ${models.map((m) => `
+                <tr style="${m.primary ? "background:#f8fbff; font-weight:600;" : ""}">
+                  <td>${esc(m.name)}</td>
+                  <td class="num mono">${m.data.tp} / ${m.data.fp} / ${m.data.fn}</td>
+                  <td class="num mono">${fmtPct(m.data.precision, 2)}</td>
+                  <td class="num mono">${fmtPct(m.data.recall, 2)}</td>
+                  <td class="num mono">${m.data.f1.toFixed(4)}</td>
+                  <td class="num mono" style="color:${m.data.false_positive_rate <= 0.01 ? "var(--green)" : "var(--amber)"};">${fmtPct(m.data.false_positive_rate, 2)}</td>
+                </tr>`).join("")}
+            </tbody>
+          `;
+        } else {
+          document.getElementById("table-eval-benchmark").innerHTML =
+            `<tbody><tr><td style="padding:18px; color:var(--ink-3);">Uploaded real dataset (no synthetic ground_truth_manifest.json) — evaluation metrics skipped.</td></tr></tbody>`;
+        }
 
-      // Detector Evaluation Table
-      if (anom.evaluation) {
-        const ev = anom.evaluation;
-        const models = [
-          { name: "Ensemble (Causal Trimmed Z + iForest)", data: ev.ensemble, primary: true },
-          { name: "Causal Trimmed Rolling Z-Score Only", data: ev.rolling_zscore_only, primary: false },
-          { name: "Raw Isolation Forest (contamination=0.04)", data: ev.isolation_forest_raw, primary: false },
-        ];
-        document.getElementById("table-eval-benchmark").innerHTML = `
-          <thead>
-            <tr>
-              <th>Detector</th>
-              <th class="num">TP / FP / FN</th>
-              <th class="num">Precision</th>
-              <th class="num">Recall</th>
-              <th class="num">F1</th>
-              <th class="num">FPR</th>
-            </tr>
-          </thead>
+        const alerts = DATA.anomaly_alerts;
+        document.getElementById("table-anomaly-alerts").innerHTML = `
+          <thead><tr><th>Date</th><th>Merchant</th><th>Type</th><th class="num">Observed</th><th class="num">Baseline</th><th class="num">Z-Score</th></tr></thead>
           <tbody>
-            ${models
-              .map(
-                (m) => `
-              <tr style="${m.primary ? "background:#f8fbff; font-weight:600;" : ""}">
-                <td>${esc(m.name)}</td>
-                <td class="num mono">${m.data.tp} / ${m.data.fp} / ${m.data.fn}</td>
-                <td class="num mono">${fmtPct(m.data.precision, 2)}</td>
-                <td class="num mono">${fmtPct(m.data.recall, 2)}</td>
-                <td class="num mono">${m.data.f1.toFixed(4)}</td>
-                <td class="num mono" style="color:${m.data.false_positive_rate <= 0.01 ? "var(--green)" : "var(--amber)"};">${fmtPct(m.data.false_positive_rate, 2)}</td>
-              </tr>`
-              )
-              .join("")}
+            ${alerts.length === 0
+              ? `<tr><td colspan="6" style="padding:18px; text-align:center; color:var(--ink-3);">No statistical alerts triggered (requires ≥7 days history per merchant).</td></tr>`
+              : alerts.map((a) => `
+                <tr class="clickable" data-merch-jump="${esc(a.merchant_id)}">
+                  <td class="mono">${esc(a.metric_date)}</td>
+                  <td class="mono" style="font-weight:600;">${esc(a.merchant_id)}</td>
+                  <td><span class="pill ${a.severity === "P1" ? "pill-red" : "pill-amber"}">${esc(a.anomaly_type)}</span></td>
+                  <td class="num mono">${a.metric_name.includes("rate") ? fmtPct(a.observed_value, 1) : `${Number(a.observed_value).toFixed(1)}h`}</td>
+                  <td class="num mono">${a.metric_name.includes("rate") ? fmtPct(a.baseline_value, 1) : `${Number(a.baseline_value).toFixed(1)}h`}</td>
+                  <td class="num mono" style="font-weight:600;">${Number(a.rolling_zscore).toFixed(2)}σ</td>
+                </tr>`).join("")}
           </tbody>
         `;
-      } else {
-        document.getElementById("table-eval-benchmark").innerHTML = `
-          <tbody><tr><td style="padding:18px; color:var(--ink-3);">Running on real data without ground_truth_manifest.json — evaluation table skipped.</td></tr></tbody>
-        `;
+        document.querySelectorAll("#table-anomaly-alerts tr[data-merch-jump]").forEach((tr) => {
+          tr.addEventListener("click", () => {
+            selectedMerchant = tr.dataset.merchJump;
+            renderMerchantSelector();
+            renderMerchantCharts();
+          });
+        });
       }
 
-      // Alerts Table
-      document.getElementById("table-anomaly-alerts").innerHTML = `
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Merchant</th>
-            <th>Type</th>
-            <th class="num">Observed</th>
-            <th class="num">Baseline</th>
-            <th class="num">Z-Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${anomaly_alerts
-            .map(
-              (a) => `
-            <tr class="clickable" data-merch-jump="${esc(a.merchant_id)}">
-              <td class="mono">${esc(a.metric_date)}</td>
-              <td class="mono" style="font-weight:600;">${esc(a.merchant_id)}</td>
-              <td><span class="pill ${a.severity === "P1" ? "pill-red" : "pill-amber"}">${esc(a.anomaly_type)}</span></td>
-              <td class="num mono">${a.metric_name.includes("rate") ? fmtPct(a.observed_value, 1) : `${Number(a.observed_value).toFixed(1)}h`}</td>
-              <td class="num mono">${a.metric_name.includes("rate") ? fmtPct(a.baseline_value, 1) : `${Number(a.baseline_value).toFixed(1)}h`}</td>
-              <td class="num mono" style="font-weight:600;">${Number(a.rolling_zscore).toFixed(2)}σ</td>
-            </tr>`
-            )
-            .join("")}
-        </tbody>
-      `;
-      document.querySelectorAll("#table-anomaly-alerts tr[data-merch-jump]").forEach((tr) => {
-        tr.addEventListener("click", () => {
-          selectedMerchant = tr.dataset.merchJump;
-          renderMerchantSelector();
-          renderMerchantCharts();
-        });
-      });
-
-      // 10. Investigation Tickets Split-Pane
-      let activeTicketId = tickets[0]?.ticket_id || null;
-      document.getElementById("ticket-queue-sub").textContent =
-        `${tickets.length} grounded tickets · 100% DuckDB-verified citations`;
-
       function renderTickets() {
+        const tickets = DATA.tickets;
         const listEl = document.getElementById("ticket-list");
-        listEl.innerHTML = tickets
-          .map(
-            (t) => `
-          <div class="ticket-item ${t.ticket_id === activeTicketId ? "active" : ""}" data-tkt="${esc(t.ticket_id)}">
-            <div class="ticket-item-top">
-              <span class="mono" style="font-size:11.5px; color:var(--ink-3);">${esc(t.ticket_id)}</span>
-              ${sevPill(t.severity)}
-            </div>
-            <div class="ticket-item-title">${esc(t.title)}</div>
-            <div class="ticket-item-meta">
-              <span>${esc(t.category)}</span>
-              <span>${fmtUsd(t.financial_impact_usd)}</span>
-            </div>
-          </div>`
-          )
-          .join("");
+        listEl.innerHTML = tickets.length === 0
+          ? `<div style="padding:18px; color:var(--ink-3);">No flagged discrepancies — 0 investigation tickets required.</div>`
+          : tickets.map((t) => `
+            <div class="ticket-item ${t.ticket_id === activeTicketId ? "active" : ""}" data-tkt="${esc(t.ticket_id)}">
+              <div class="ticket-item-top">
+                <span class="mono" style="font-size:11.5px; color:var(--ink-3);">${esc(t.ticket_id)}</span>
+                ${sevPill(t.severity)}
+              </div>
+              <div class="ticket-item-title">${esc(t.title)}</div>
+              <div class="ticket-item-meta"><span>${esc(t.category)}</span><span>${fmtUsd(t.financial_impact_usd)}</span></div>
+            </div>`).join("");
 
         listEl.querySelectorAll(".ticket-item").forEach((el) => {
           el.addEventListener("click", () => {
@@ -1684,29 +1275,25 @@
         const t = tickets.find((item) => item.ticket_id === activeTicketId);
         const detailEl = document.getElementById("ticket-detail");
         if (!t) {
-          detailEl.innerHTML = `<p style="color:var(--ink-3);">No investigation tickets generated.</p>`;
+          detailEl.innerHTML = `<p style="color:var(--ink-3);">No investigation tickets generated for this dataset.</p>`;
           return;
         }
 
         const logsHtml = t.supporting_evidence && t.supporting_evidence.length
-          ? t.supporting_evidence
-              .map(
-                (ev) => `
+          ? t.supporting_evidence.map((ev) => `
               <div class="log-entry">
                 <div class="log-entry-head">
                   <span><strong>${esc(ev.log_id)}</strong> · ${esc(ev.service)} · <span style="color:var(--ink);">${esc(ev.event_code)}</span></span>
                   <span>${esc(ev.timestamp_utc)}</span>
                 </div>
                 <div>${esc(ev.summary)}</div>
-              </div>`
-              )
-              .join("")
-          : `<div class="log-entry" style="color:var(--ink-3);">No corroborating automated operational log found within ±2 days. Confidence lowered to ${(t.confidence * 100).toFixed(0)}% for manual bank/gateway verification.</div>`;
+              </div>`).join("")
+          : `<div class="log-entry" style="color:var(--ink-3);">No corroborating operational log found within ±2 days. Confidence lowered to ${(t.confidence * 100).toFixed(0)}% for manual verification.</div>`;
 
         detailEl.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
             <div>
-              <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px;">
+              <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px; flex-wrap:wrap;">
                 <span class="mono" style="font-size:12px; color:var(--ink-3);">${esc(t.ticket_id)}</span>
                 ${sevPill(t.severity)}
                 <span class="pill pill-blue">${esc(t.category)}</span>
@@ -1719,91 +1306,48 @@
               <div class="mono" style="font-size:20px; font-weight:600;">${fmtUsd(t.financial_impact_usd)}</div>
             </div>
           </div>
-
           <div class="kv-grid" style="margin-top:14px;">
             <div class="kv-box"><div class="kv-k">Merchant / Region</div><div class="kv-v">${esc(t.merchant_id)} (${esc(t.region)})</div></div>
             <div class="kv-box"><div class="kv-k">Date Window</div><div class="kv-v">${esc(t.date_window)}</div></div>
             <div class="kv-box"><div class="kv-k">Affected Transactions</div><div class="kv-v">${fmtInt(t.affected_transaction_count)}</div></div>
             <div class="kv-box"><div class="kv-k">Confidence / Mode</div><div class="kv-v">${(t.confidence * 100).toFixed(0)}% · ${esc(t.triage_mode)}</div></div>
           </div>
-
           <div class="detail-section">
             <div class="detail-label">Root-Cause Hypothesis</div>
             <p style="margin:0; color:var(--ink); line-height:1.55;">${esc(t.root_cause_hypothesis)}</p>
           </div>
-
           <div class="detail-section">
             <div class="detail-label">Cited Transaction IDs (Click to Inspect Full Cross-System Timeline)</div>
             <div class="chip-row">
-              ${t.cited_transaction_ids
-                .map((id) => `<button class="tx-chip" data-order-id="${esc(id)}">${esc(id)}</button>`)
-                .join("")}
+              ${t.cited_transaction_ids.map((id) => `<button class="tx-chip" data-order-id="${esc(id)}">${esc(id)}</button>`).join("")}
             </div>
           </div>
-
-          <div class="detail-section">
-            <div class="detail-label">Supporting Operational Log Evidence</div>
-            ${logsHtml}
-          </div>
-
+          <div class="detail-section"><div class="detail-label">Supporting Operational Log Evidence</div>${logsHtml}</div>
           <div class="detail-section">
             <div class="detail-label">Recommended Remediation Actions</div>
-            <ul class="action-list">
-              ${t.recommended_actions.map((a) => `<li>${esc(a)}</li>`).join("")}
-            </ul>
+            <ul class="action-list">${t.recommended_actions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
           </div>
         `;
-
         detailEl.querySelectorAll(".tx-chip").forEach((btn) => {
           btn.addEventListener("click", () => openAuditDrawer(btn.dataset.orderId));
         });
       }
-      renderTickets();
 
-      // 11. Architecture & DQ Checks Table
-      document.getElementById("table-dq-checks").innerHTML = `
-        <thead>
-          <tr>
-            <th>Test Name</th>
-            <th>Category</th>
-            <th>Invariant</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${dbt_quality_checks
-            .map(
-              (c) => `
-            <tr>
-              <td class="mono" style="font-weight:600; color:var(--ink);">${esc(c.name)}</td>
-              <td>${esc(c.category)}</td>
-              <td>${esc(c.rule)}</td>
-              <td><span class="pill ${c.status === "PASS" ? "pill-green" : "pill-red"}">${esc(c.status)}</span></td>
-            </tr>`
-            )
-            .join("")}
-        </tbody>
-      `;
-
-      // 12. Slide-Over Transaction Audit Drawer
+      // Slide-Over Audit Drawer
       const backdrop = document.getElementById("drawer-backdrop");
       const drawer = document.getElementById("audit-drawer");
-
-      function closeAuditDrawer() {
-        backdrop.classList.remove("open");
-        drawer.classList.remove("open");
-      }
+      const closeAuditDrawer = () => { backdrop.classList.remove("open"); drawer.classList.remove("open"); };
 
       function openAuditDrawer(orderId) {
         const tx = txIndex.get(orderId);
-        const whs = webhooks_by_order[orderId] || [];
+        const whs = (DATA.webhooks_by_order || {})[orderId] || [];
         document.getElementById("drawer-order-id").textContent = orderId;
         document.getElementById("drawer-subtitle").textContent = tx
           ? `${tx.merchant_id} (${tx.region}) · ${tx.currency} · ${tx.reconciliation_status}`
           : "Transaction record";
 
         if (!tx) {
-          document.getElementById("drawer-body").innerHTML = `<p style="color:var(--ink-3);">Detailed row not bundled in static preview.</p>`;
+          document.getElementById("drawer-body").innerHTML = `<p style="color:var(--ink-3);">Detailed row not bundled in preview.</p>`;
         } else {
           document.getElementById("drawer-body").innerHTML = `
             <div style="margin-bottom:14px;">${statusPill(tx.reconciliation_status)}</div>
@@ -1817,48 +1361,46 @@
               <div class="kv-box"><div class="kv-k">Order Created (UTC)</div><div class="kv-v">${esc(tx.order_created_at_utc || "NONE (ORPHAN)")}</div></div>
               <div class="kv-box"><div class="kv-k">Settled (UTC) / Lag</div><div class="kv-v">${esc(tx.settled_at_utc || "—")} ${tx.settlement_lag_hours != null ? `(${tx.settlement_lag_hours}h)` : ""}</div></div>
             </div>
-
             <div class="detail-section">
               <div class="detail-label">Gateway Webhook Stream (${whs.length} raw deliveries)</div>
               ${whs.length === 0
                 ? `<div class="log-entry" style="color:var(--ink-3);">No gateway webhook deliveries recorded for this order.</div>`
-                : whs
-                    .map(
-                      (w) => `
+                : whs.map((w) => `
                   <div class="log-entry">
                     <div class="log-entry-head">
                       <span><strong>${esc(w.event_id)}</strong> · ${esc(w.event_type)} (attempt #${w.delivery_attempt})</span>
                       <span class="pill ${w.dedup_status === "CANONICAL" ? "pill-green" : "pill-amber"}">${esc(w.dedup_status)}</span>
                     </div>
-                    <div class="mono" style="font-size:11.5px; color:var(--ink-2);">
-                      Amount: ${fmtCents(w.amount_usd_cents)} · Fee: ${fmtCents(w.fee_usd_cents)} · Raw TS: ${esc(w.raw_created_at)}
-                    </div>
-                  </div>`
-                    )
-                    .join("")}
+                    <div class="mono" style="font-size:11.5px; color:var(--ink-2);">Amount: ${fmtCents(w.amount_usd_cents)} · Fee: ${fmtCents(w.fee_usd_cents)} · Raw TS: ${esc(w.raw_created_at)}</div>
+                  </div>`).join("")}
             </div>
           `;
         }
-
         backdrop.classList.add("open");
         drawer.classList.add("open");
       }
 
       backdrop.addEventListener("click", closeAuditDrawer);
       document.getElementById("drawer-close").addEventListener("click", closeAuditDrawer);
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeAuditDrawer();
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAuditDrawer(); });
+
+      // Ledger Filters (bound once)
+      ["ledger-search", "ledger-status", "ledger-merchant", "ledger-flagged-only"].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener("input", renderLedger);
+        el.addEventListener("change", renderLedger);
       });
 
-      // 13. View Navigation
+      // Navigation (bound once)
       const titles = {
         overview: "Executive Overview",
         ledger: "Reconciliation Ledger",
         anomalies: "Statistical Anomaly Monitor",
         tickets: "Root-Cause Investigation Tickets",
+        upload: "Upload & Reconcile Real Data",
+        console: "DuckDB SQL Workbench & Pipeline Console",
         architecture: "Architecture & Data Quality Governance",
       };
-
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const target = btn.dataset.view;
@@ -1867,6 +1409,272 @@
           document.getElementById("view-title").textContent = titles[target] || target;
         });
       });
+
+      // Upload Workspace Handlers
+      const uploadBuffers = { orders: "", webhooks: "", settlements: "", logs: "" };
+      function bindFileSlot(inputId, slotId, key) {
+        const input = document.getElementById(inputId);
+        const slot = document.getElementById(slotId);
+        input.addEventListener("change", () => {
+          const file = input.files?.[0];
+          if (!file) { uploadBuffers[key] = ""; slot.classList.remove("loaded"); return; }
+          const reader = new FileReader();
+          reader.onload = () => {
+            uploadBuffers[key] = String(reader.result || "");
+            slot.classList.add("loaded");
+          };
+          reader.readAsText(file);
+        });
+      }
+      bindFileSlot("file-orders", "slot-orders", "orders");
+      bindFileSlot("file-webhooks", "slot-webhooks", "webhooks");
+      bindFileSlot("file-settlements", "slot-settlements", "settlements");
+      bindFileSlot("file-logs", "slot-logs", "logs");
+
+      function triggerDownload(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = filename; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+      }
+
+      document.getElementById("btn-download-samples").addEventListener("click", () => {
+        const ordersSample = [
+          "order_id,merchant_id,customer_id,region,currency,gross_amount_minor,expected_fx_rate,expected_usd_cents,expected_fee_usd_cents,expected_net_usd_cents,order_status,created_at_utc",
+          "ORD-DEMO-001,MERCH_DEMO,CUST-01,US,USD,10000,1.000000,10000,320,9680,PAID,2026-03-10T10:00:00Z",
+          "ORD-DEMO-002,MERCH_DEMO,CUST-02,US,USD,5000,1.000000,5000,175,4825,PAID,2026-03-10T11:00:00Z",
+          "ORD-DEMO-003,MERCH_DEMO,CUST-03,US,USD,20000,1.000000,20000,610,19390,PAID,2026-03-10T12:00:00Z",
+        ].join("\n") + "\n";
+
+        const webhooksSample = [
+          JSON.stringify({ event_id: "EVT-DEMO-1", event_type: "payment.captured", created_at: "2026-03-10T18:01:00+08:00", delivery_attempt: 1, gateway: "stripe", payload: { gateway_tx_id: "GTX-DEMO-1", order_id: "ORD-DEMO-001", merchant_id: "MERCH_DEMO", region: "US", currency: "USD", amount_minor: 10000, fx_rate: 1.0, amount_usd_cents: 10000, fee_usd_cents: 320, refund_seq: 0, reason: "capture" } }),
+          JSON.stringify({ event_id: "EVT-DEMO-1", event_type: "payment.captured", created_at: "2026-03-10T18:01:20+08:00", delivery_attempt: 2, gateway: "stripe", payload: { gateway_tx_id: "GTX-DEMO-1", order_id: "ORD-DEMO-001", merchant_id: "MERCH_DEMO", region: "US", currency: "USD", amount_minor: 10000, fx_rate: 1.0, amount_usd_cents: 10000, fee_usd_cents: 320, refund_seq: 0, reason: "capture" } }),
+          JSON.stringify({ event_id: "EVT-DEMO-2", event_type: "payment.captured", created_at: "2026-03-10T11:01:00Z", delivery_attempt: 1, gateway: "stripe", payload: { gateway_tx_id: "GTX-DEMO-2", order_id: "ORD-DEMO-002", merchant_id: "MERCH_DEMO", region: "US", currency: "USD", amount_minor: 5000, fx_rate: 1.0, amount_usd_cents: 5000, fee_usd_cents: 175, refund_seq: 0, reason: "capture" } }),
+          JSON.stringify({ event_id: "EVT-DEMO-3", event_type: "payment.captured", created_at: "2026-03-10T12:01:00Z", delivery_attempt: 1, gateway: "stripe", payload: { gateway_tx_id: "GTX-DEMO-3", order_id: "ORD-DEMO-003", merchant_id: "MERCH_DEMO", region: "US", currency: "USD", amount_minor: 20000, fx_rate: 1.0, amount_usd_cents: 20000, fee_usd_cents: 610, refund_seq: 0, reason: "capture" } }),
+        ].join("\n") + "\n";
+
+        const settlementsSample = [
+          "settlement_id,batch_id,bank_name,bank_timezone,order_id,gateway_tx_id,merchant_id,region,settlement_currency,settled_gross_usd_cents,settled_fee_usd_cents,settled_refund_usd_cents,settled_net_usd_cents,bank_fx_rate,settled_at_local,settlement_date_local",
+          "SET-DEMO-1,BATCH-DEMO,BANK_US_CHASE,America/New_York,ORD-DEMO-001,GTX-DEMO-1,MERCH_DEMO,US,USD,10000,320,0,9680,1.000000,2026-03-11 09:00:00,2026-03-11",
+          "SET-DEMO-3,BATCH-DEMO,BANK_US_CHASE,America/New_York,ORD-DEMO-003,GTX-DEMO-3,MERCH_DEMO,US,USD,20000,860,0,19140,1.000000,2026-03-11 09:30:00,2026-03-11",
+        ].join("\n") + "\n";
+
+        triggerDownload("internal_orders.csv", ordersSample, "text/csv");
+        setTimeout(() => triggerDownload("gateway_webhooks.jsonl", webhooksSample, "application/x-ndjson"), 150);
+        setTimeout(() => triggerDownload("bank_settlements.csv", settlementsSample, "text/csv"), 300);
+      });
+
+      document.getElementById("btn-run-upload").addEventListener("click", async () => {
+        const statusEl = document.getElementById("upload-status-text");
+        const bannerEl = document.getElementById("upload-result-banner");
+        if (!uploadBuffers.orders || !uploadBuffers.webhooks || !uploadBuffers.settlements) {
+          bannerEl.innerHTML = `<div class="banner banner-red">Please select all 3 required files (orders CSV, webhooks JSONL, settlements CSV) before running.</div>`;
+          return;
+        }
+        statusEl.textContent = "Running DuckDB load + dbt build + anomaly detection + triage...";
+        bannerEl.innerHTML = "";
+        try {
+          const resp = await fetch("/api/upload", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              orders_csv: uploadBuffers.orders,
+              webhooks_jsonl: uploadBuffers.webhooks,
+              settlements_csv: uploadBuffers.settlements,
+              logs_jsonl: uploadBuffers.logs,
+            }),
+          });
+          const res = await resp.json();
+          if (!res.ok) {
+            bannerEl.innerHTML = `<div class="banner banner-red"><strong>Pipeline failed:</strong> <span class="mono">${esc(res.error)}</span></div>`;
+            statusEl.textContent = "Failed";
+            return;
+          }
+          renderAll(res.data);
+          statusEl.textContent = `Done in ${res.data.metrics.timings_sec.total_sec.toFixed(2)}s`;
+          bannerEl.innerHTML = `<div class="banner banner-green"><strong>Reconciliation complete!</strong> Dashboard &amp; SQL Console are now inspecting your uploaded dataset (${res.data.metrics.reconciliation.total_rows} rows, ${res.data.metrics.reconciliation.flagged_rows} flagged, ${res.data.metrics.triage_agent.ticket_count} tickets).</div>`;
+        } catch (err) {
+          bannerEl.innerHTML = `<div class="banner banner-red">Network error: ${esc(err.message)}</div>`;
+          statusEl.textContent = "Error";
+        }
+      });
+
+      document.getElementById("btn-reset-benchmark").addEventListener("click", async () => {
+        const resp = await fetch("/api/reset", { method: "POST" });
+        const res = await resp.json();
+        if (res.ok) {
+          renderAll(res.data);
+          document.getElementById("upload-result-banner").innerHTML = `<div class="banner banner-green">Reset to 60-Day Seeded Benchmark dataset.</div>`;
+        }
+      });
+
+      // SQL Workbench & Pipeline Terminal
+      const tabSql = document.getElementById("tab-sql-mode");
+      const tabCli = document.getElementById("tab-cli-mode");
+      const paneSql = document.getElementById("pane-sql-mode");
+      const paneCli = document.getElementById("pane-cli-mode");
+      tabSql.addEventListener("click", () => {
+        tabSql.classList.add("active"); tabCli.classList.remove("active");
+        paneSql.style.display = "block"; paneCli.style.display = "none";
+      });
+      tabCli.addEventListener("click", () => {
+        tabCli.classList.add("active"); tabSql.classList.remove("active");
+        paneCli.style.display = "block"; paneSql.style.display = "none";
+        document.getElementById("terminal-input").focus();
+      });
+
+      const SQL_PRESETS = [
+        {
+          label: "Reconciliation Summary",
+          sql: "SELECT reconciliation_status, COUNT(*) AS tx_count, ROUND(SUM(ABS(variance_usd_cents))/100.0, 2) AS abs_variance_usd\nFROM analytics.fct_payment_reconciliation\nGROUP BY 1 ORDER BY 2 DESC;",
+        },
+        {
+          label: "Top Flagged Variances",
+          sql: "SELECT order_id, merchant_id, region, reconciliation_status, ROUND(variance_usd_cents/100.0, 2) AS variance_usd, bank_name\nFROM analytics.fct_payment_reconciliation\nWHERE requires_llm_triage = TRUE\nORDER BY ABS(variance_usd_cents) DESC LIMIT 15;",
+        },
+        {
+          label: "Suppressed Webhook Dups",
+          sql: "SELECT dedup_status, event_type, COUNT(*) AS suppressed_count\nFROM analytics.stg_webhook_duplicates\nGROUP BY 1, 2 ORDER BY 3 DESC;",
+        },
+        {
+          label: "APAC Clearing Lag Drift",
+          sql: "SELECT metric_date, merchant_id, avg_settlement_lag_hours, lag_baseline, lag_zscore\nFROM analytics.mart_merchant_anomaly_scores\nWHERE region = 'APAC' AND lag_zscore > 4\nORDER BY metric_date, merchant_id;",
+        },
+        {
+          label: "Warehouse Tables",
+          sql: "SELECT schema_name, table_name, estimated_size AS rows\nFROM duckdb_tables()\nORDER BY schema_name, table_name;",
+        },
+      ];
+
+      document.getElementById("sql-presets").innerHTML = SQL_PRESETS.map((p, i) =>
+        `<button class="tx-chip" data-sql-preset="${i}">${esc(p.label)}</button>`
+      ).join("");
+      document.querySelectorAll("[data-sql-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("sql-input").value = SQL_PRESETS[Number(btn.dataset.sqlPreset)].sql;
+          if (LIVE_SERVER) runSqlQuery();
+        });
+      });
+
+      async function runSqlQuery() {
+        const sql = document.getElementById("sql-input").value;
+        const metaEl = document.getElementById("sql-meta");
+        const errEl = document.getElementById("sql-error");
+        const tbl = document.getElementById("table-sql-results");
+        errEl.innerHTML = "";
+        metaEl.textContent = "Executing...";
+        try {
+          const resp = await fetch("/api/sql", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sql }),
+          });
+          const res = await resp.json();
+          if (!res.ok) {
+            errEl.innerHTML = `<div class="banner banner-red"><span class="mono">${esc(res.error)}</span></div>`;
+            metaEl.textContent = "Blocked / Error";
+            return;
+          }
+          metaEl.textContent = `${res.row_count} rows${res.truncated ? " (capped at 200)" : ""} · ${res.elapsed_ms} ms`;
+          tbl.innerHTML = `
+            <thead><tr>${res.columns.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+            <tbody>
+              ${res.rows.length === 0
+                ? `<tr><td colspan="${Math.max(1, res.columns.length)}" style="padding:14px; color:var(--ink-3);">Query returned 0 rows.</td></tr>`
+                : res.rows.map((r) => `<tr>${r.map((cell) => `<td class="mono">${esc(cell === null ? "NULL" : cell)}</td>`).join("")}</tr>`).join("")}
+            </tbody>
+          `;
+        } catch (err) {
+          errEl.innerHTML = `<div class="banner banner-red">Network error: ${esc(err.message)}</div>`;
+          metaEl.textContent = "Error";
+        }
+      }
+
+      document.getElementById("btn-run-sql").addEventListener("click", runSqlQuery);
+      document.getElementById("sql-input").addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && LIVE_SERVER) {
+          e.preventDefault();
+          runSqlQuery();
+        }
+      });
+
+      // Pipeline Terminal
+      const CLI_PRESETS = ["help", "tables", "dbt test", "metrics", "inspect ORD-0109440", "reconcile --seed 42"];
+      document.getElementById("cli-presets").innerHTML = CLI_PRESETS.map((c) =>
+        `<button class="tx-chip" data-cli-preset="${esc(c)}">${esc(c)}</button>`
+      ).join("");
+      document.querySelectorAll("[data-cli-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("terminal-input").value = btn.dataset.cliPreset;
+          if (LIVE_SERVER) runCliCommand();
+        });
+      });
+
+      const cliHistory = [];
+      let cliHistIdx = -1;
+      const termOut = document.getElementById("terminal-output");
+      const termInp = document.getElementById("terminal-input");
+
+      function appendTermLine(text, cls = "") {
+        const div = document.createElement("div");
+        if (cls) div.className = cls;
+        div.textContent = text;
+        termOut.appendChild(div);
+        termOut.scrollTop = termOut.scrollHeight;
+      }
+
+      async function runCliCommand() {
+        const cmd = termInp.value.trim();
+        if (!cmd) return;
+        cliHistory.unshift(cmd);
+        cliHistIdx = -1;
+        termInp.value = "";
+        appendTermLine(`payrecon$ ${cmd}`, "terminal-line-cmd");
+        try {
+          const resp = await fetch("/api/console", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ command: cmd }),
+          });
+          const res = await resp.json();
+          appendTermLine(res.output || "(no output)", res.ok ? "" : "terminal-line-err");
+          if (res.refresh_required) {
+            const fresh = await (await fetch("/api/data")).json();
+            renderAll(fresh);
+            appendTermLine("↳ Dashboard refreshed with latest DuckDB results.", "terminal-line-muted");
+          }
+        } catch (err) {
+          appendTermLine(`Error: ${err.message}`, "terminal-line-err");
+        }
+      }
+
+      document.getElementById("btn-run-cli").addEventListener("click", runCliCommand);
+      termInp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && LIVE_SERVER) {
+          e.preventDefault();
+          runCliCommand();
+        } else if (e.key === "ArrowUp" && cliHistory.length) {
+          e.preventDefault();
+          cliHistIdx = Math.min(cliHistory.length - 1, cliHistIdx + 1);
+          termInp.value = cliHistory[cliHistIdx];
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          cliHistIdx = Math.max(-1, cliHistIdx - 1);
+          termInp.value = cliHistIdx === -1 ? "" : cliHistory[cliHistIdx];
+        }
+      });
+
+      // Boot
+      renderAll(DATA);
+      if (!LIVE_SERVER && window.location.protocol.startsWith("http")) {
+        fetch("/api/health").then((r) => (r.ok ? r.json() : null)).then((info) => {
+          if (info && info.live_server) {
+            LIVE_SERVER = true;
+            renderModeBanners();
+          }
+        }).catch(() => {});
+      }
     })();
   </script>
 </body>
