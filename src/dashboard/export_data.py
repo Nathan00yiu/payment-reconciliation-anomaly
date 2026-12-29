@@ -224,6 +224,18 @@ def export_dashboard_payload(
             for r in wh_cur.fetchall():
                 rec = dict(zip(wh_cols, r))
                 webhooks_by_order.setdefault(rec["order_id"], []).append(rec)
+
+        # 6. Exact duplicate breakdown for static SQL workbench parity
+        dup_cur = con.execute(
+            """
+            SELECT dedup_status, event_type, COUNT(*) AS suppressed_count
+            FROM analytics.stg_webhook_duplicates
+            GROUP BY dedup_status, event_type
+            ORDER BY suppressed_count DESC
+            """
+        )
+        dup_cols = [d[0] for d in dup_cur.description]
+        suppressed_duplicates = [dict(zip(dup_cols, r)) for r in dup_cur.fetchall()]
     finally:
         con.close()
 
@@ -268,6 +280,7 @@ def export_dashboard_payload(
         "ledger_rows": ledger_rows,
         "extra_transactions": extra_txs,
         "webhooks_by_order": webhooks_by_order,
+        "suppressed_duplicates": suppressed_duplicates,
         "anomaly_alerts": anomalies_payload.get("alerts", []),
         "tickets": tickets,
         "supporting_logs": supporting_logs,

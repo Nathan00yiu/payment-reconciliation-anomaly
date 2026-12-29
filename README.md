@@ -1,5 +1,11 @@
 # Automated Payment Reconciliation & Root-Cause Triage
 
+[![CI & Deploy Dashboard](https://github.com/Nathan00yiu/payment-reconciliation-anomaly/actions/workflows/ci-pages.yml/badge.svg)](https://github.com/Nathan00yiu/payment-reconciliation-anomaly/actions/workflows/ci-pages.yml)
+[![Live FinOps Dashboard](https://img.shields.io/badge/Live%20Dashboard-PayRecon%20Ops-1e40af)](https://nathan00yiu.github.io/payment-reconciliation-anomaly/)
+
+> **Live Interactive Dashboard:** https://nathan00yiu.github.io/payment-reconciliation-anomaly/  
+> Explore the reconciliation ledger, click any order to inspect its cross-system webhook/bank audit drawer, test the in-browser CSV/JSONL uploader, or run queries in the sandboxed SQL Workbench & Pipeline Terminal.
+
 An end-to-end payment data engineering and applied AI pipeline that reconciles messy multi-source financial extracts in **DuckDB + dbt**, detects statistical operational drift via **causal rolling z-scores + Isolation Forest**, and feeds **only flagged discrepancies** to a **grounded LLM triage agent** that queries read-only supporting logs and outputs citation-verified investigation tickets.
 
 ---
