@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Generated data & DuckDB databases
+data/raw/*.csv
+data/raw/*.jsonl
+data/raw/*.json
+data/processed/*.duckdb
+data/processed/*.duckdb.wal
+data/processed/*.json
+data/processed/*.parquet
+
+# dbt build artifacts
+src/transformations/dbt_project/target/
+src/transformations/dbt_project/dbt_packages/
+src/transformations/dbt_project/logs/
+logs/
+
+# Env & secrets
+.env
+.env.local

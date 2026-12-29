@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: fct_payment_reconciliation
+    description: "Deterministic 3-way reconciliation ledger joining internal orders, deduplicated gateway webhooks, and UTC-normalized bank settlements."
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: merchant_id
+        tests:
+          - not_null
+      - name: region
+        tests:
+          - not_null
+      - name: reconciliation_status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "MATCHED"
+                  - "MATCHED_WITH_ROUNDING_TOLERANCE"
+                  - "MISSING_SETTLEMENT"
+                  - "ORPHAN_SETTLEMENT"
+                  - "AMOUNT_MISMATCH"
+                  - "OVER_REFUND"
+                  - "MISSING_GATEWAY_CAPTURE"
+      - name: requires_llm_triage
+        tests:
+          - not_null
+
+  - name: mart_daily_merchant_metrics
+    description: "Daily merchant/region KPI rollup feeding statistical anomaly detection."
+    columns:
+      - name: metric_date
+        tests:
+          - not_null
+      - name: merchant_id
+        tests:
+          - not_null
+      - name: region
+        tests:
+          - not_null
+      - name: order_count
+        tests:
+          - not_null

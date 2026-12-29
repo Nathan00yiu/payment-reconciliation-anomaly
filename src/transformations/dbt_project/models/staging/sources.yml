@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Raw enterprise payment extracts ingested into DuckDB before deterministic cleaning."
+    tables:
+      - name: internal_orders
+        description: "Internal order ledger in UTC."
+      - name: gateway_webhooks
+        description: "Raw payment gateway webhook event stream (JSONL) with mixed timezone offsets and duplicates."
+      - name: bank_settlements
+        description: "Daily bank settlement batch CSVs in bank-local wall-clock timezones."
