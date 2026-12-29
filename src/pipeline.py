@@ -1,9 +1,9 @@
 """End-to-end orchestrator for Automated Payment Reconciliation & Root-Cause Triage.
 
 Executes all four architectural layers in sequence with per-stage timing instrumentation:
-  1. Ingestion: Generate messy multi-source payment extracts + ops logs
+  1. Ingestion: Generate messy multi-source payment extracts + ops logs (or skip for real data)
   2. Deterministic Reconciliation: DuckDB raw load + dbt build & data quality tests
-  3. Statistical Anomaly Detection: Causal rolling z-score + Isolation Forest + evaluation
+  3. Statistical Anomaly Detection: Causal rolling z-score + Isolation Forest (+ optional eval)
   4. Grounded LLM Root-Cause Triage: Tool-backed investigation over ONLY flagged incidents
 """
 
@@ -20,12 +20,27 @@ from rich.table import Table
 
 from src.anomaly_detection.detector import detect_anomalies
 from src.anomaly_detection.evaluator import evaluate_anomaly_detection
+from src.dashboard.build import build_dashboard
 from src.ingestion.config import GeneratorConfig
 from src.ingestion.generator import generate_dataset
 from src.transformations.runner import run_reconciliation
 from src.triage_agent.agent import run_triage
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+REQUIRED_RAW_FILES = (
+    "internal_orders.csv",
+    "gateway_webhooks.jsonl",
+    "bank_settlements.csv",
+)
+
+
+def _validate_raw_inputs(raw_path: Path) -> None:
+    missing = [name for name in REQUIRED_RAW_FILES if not (raw_path / name).exists()]
+    if missing:
+        raise FileNotFoundError(
+            f"Missing required input file(s) in {raw_path}: {', '.join(missing)}. "
+            "Provide all 3 canonical files or omit --skip-generate to generate synthetic data."
+        )
 
 
 def run_pipeline(
@@ -33,6 +48,8 @@ def run_pipeline(
     processed_dir: Path | None = None,
     seed: int = 42,
     triage_mode: Literal["auto", "gemini", "deterministic_local"] = "auto",
+    skip_generate: bool = False,
+    dashboard_output: Path | None = None,
 ) -> dict[str, Any]:
     """Execute the complete 4-stage pipeline and write benchmark metrics JSON."""
     raw_path = Path(raw_dir or PROJECT_ROOT / "data" / "raw")
@@ -43,25 +60,32 @@ def run_pipeline(
     timings: dict[str, float] = {}
     t_total = time.perf_counter()
 
-    # Stage 1: Raw Data Generation
+    # Stage 1: Raw Data Generation (or validate existing real-data inputs)
     t0 = time.perf_counter()
-    manifest = generate_dataset(GeneratorConfig(seed=seed, output_dir=raw_path))
-    timings["ingestion_sec"] = round(time.perf_counter() - t0, 3)
+    manifest: dict[str, Any] | None = None
+    if skip_generate:
+        _validate_raw_inputs(raw_path)
+        timings["ingestion_sec"] = round(time.perf_counter() - t0, 3)
+    else:
+        manifest = generate_dataset(GeneratorConfig(seed=seed, output_dir=raw_path))
+        timings["ingestion_sec"] = round(time.perf_counter() - t0, 3)
 
     # Stage 2: Deterministic Reconciliation (DuckDB + dbt build & tests)
     t0 = time.perf_counter()
     recon = run_reconciliation(raw_dir=raw_path, db_path=db_path)
     timings["reconciliation_dbt_sec"] = round(time.perf_counter() - t0, 3)
 
-    # Stage 3: Statistical Anomaly Detection + Ground-Truth Evaluation
+    # Stage 3: Statistical Anomaly Detection (+ optional ground-truth evaluation)
     t0 = time.perf_counter()
     anomalies = detect_anomalies(
         db_path=db_path,
         output_json=proc_path / "anomalies.json",
     )
-    eval_report = evaluate_anomaly_detection(
-        db_path=db_path,
-        manifest_path=raw_path / "ground_truth_manifest.json",
+    manifest_path = raw_path / "ground_truth_manifest.json"
+    eval_report = (
+        evaluate_anomaly_detection(db_path=db_path, manifest_path=manifest_path)
+        if manifest_path.exists()
+        else None
     )
     timings["anomaly_detection_sec"] = round(time.perf_counter() - t0, 3)
 
@@ -83,11 +107,17 @@ def run_pipeline(
         round((1.0 - triage["ticket_count"] / total_rows) * 100, 2) if total_rows else 0.0
     )
 
+    row_counts = manifest["row_counts"] if manifest else recon["raw_counts"]
+    injected_bugs = manifest["injected_bug_counts"] if manifest else None
+
     metrics = {
+        "mode": "real_data" if skip_generate else "synthetic_benchmark",
+        "input_dir": str(raw_path),
         "timings_sec": timings,
         "ingestion": {
-            "row_counts": manifest["row_counts"],
-            "injected_bug_counts": manifest["injected_bug_counts"],
+            "skipped_generator": skip_generate,
+            "row_counts": row_counts,
+            "injected_bug_counts": injected_bugs,
         },
         "reconciliation": {
             "total_rows": total_rows,
@@ -115,6 +145,13 @@ def run_pipeline(
 
     metrics_path = proc_path / "pipeline_metrics.json"
     metrics_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+
+    if dashboard_output is not None:
+        build_dashboard(
+            processed_dir=proc_path,
+            raw_dir=raw_path,
+            output_html=dashboard_output,
+        )
     return metrics
 
 
@@ -127,14 +164,15 @@ def _print_summary(metrics: dict[str, Any]) -> None:
 
     t = metrics["timings_sec"]
     r = metrics["reconciliation"]
-    a = metrics["anomaly_detection"]["evaluation"]["ensemble"]
+    anom = metrics["anomaly_detection"]
     tr = metrics["triage_agent"]
+    rc = metrics["ingestion"]["row_counts"]
 
+    ing_label = "1. Ingestion (existing)" if metrics["ingestion"]["skipped_generator"] else "1. Ingestion"
     table.add_row(
-        "1. Ingestion",
-        f"{metrics['ingestion']['row_counts']['internal_orders']:,} orders | "
-        f"{metrics['ingestion']['row_counts']['gateway_webhooks']:,} webhooks | "
-        f"{metrics['ingestion']['row_counts']['bank_settlements']:,} settlements",
+        ing_label,
+        f"{rc['internal_orders']:,} orders | {rc['gateway_webhooks']:,} webhooks | "
+        f"{rc['bank_settlements']:,} settlements",
         f"{t['ingestion_sec']:.2f}",
     )
     table.add_row(
@@ -143,12 +181,18 @@ def _print_summary(metrics: dict[str, Any]) -> None:
         f"{r['flagged_rows']} flagged (${r['flagged_variance_usd']:,.2f}) | dbt passed={r['dbt_passed']}",
         f"{t['reconciliation_dbt_sec']:.2f}",
     )
-    table.add_row(
-        "3. Anomaly Detection",
-        f"Precision={a['precision']:.2%} | Recall={a['recall']:.2%} | FPR={a['false_positive_rate']:.2%} "
-        f"(TP={a['tp']}, FP={a['fp']}, FN={a['fn']})",
-        f"{t['anomaly_detection_sec']:.2f}",
-    )
+    if anom["evaluation"] is not None:
+        a = anom["evaluation"]["ensemble"]
+        anom_desc = (
+            f"Precision={a['precision']:.2%} | Recall={a['recall']:.2%} | FPR={a['false_positive_rate']:.2%} "
+            f"(TP={a['tp']}, FP={a['fp']}, FN={a['fn']})"
+        )
+    else:
+        anom_desc = (
+            f"{anom['merchant_days_evaluated']} merchant-days evaluated | "
+            f"{anom['alert_count']} statistical alerts flagged"
+        )
+    table.add_row("3. Anomaly Detection", anom_desc, f"{t['anomaly_detection_sec']:.2f}")
     table.add_row(
         "4. Triage Agent",
         f"{tr['ticket_count']} verified tickets ({tr['triage_mode']}) | "
@@ -163,6 +207,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Run the Automated Payment Reconciliation & Root-Cause Triage pipeline."
     )
+    parser.add_argument(
+        "--input-dir",
+        type=Path,
+        default=None,
+        help="Directory containing (or to generate) raw input files. Defaults to data/raw.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=None,
+        help="Directory for DuckDB warehouse, anomaly alerts, and triage tickets. Defaults to data/processed.",
+    )
+    parser.add_argument(
+        "--skip-generate",
+        action="store_true",
+        help="Skip synthetic data generation and run Stages 2-4 directly on existing files in --input-dir.",
+    )
     parser.add_argument("--seed", type=int, default=42, help="Random seed for synthetic data generation.")
     parser.add_argument(
         "--triage-mode",
@@ -170,8 +231,21 @@ def main() -> None:
         default="auto",
         help="Triage execution mode (defaults to Gemini when GEMINI_API_KEY is set, else deterministic_local).",
     )
+    parser.add_argument(
+        "--dashboard-out",
+        type=Path,
+        default=PROJECT_ROOT / "docs" / "dashboard.html",
+        help="Path to export the interactive HTML dashboard (default: docs/dashboard.html).",
+    )
     args = parser.parse_args()
-    metrics = run_pipeline(seed=args.seed, triage_mode=args.triage_mode)
+    metrics = run_pipeline(
+        raw_dir=args.input_dir,
+        processed_dir=args.output_dir,
+        seed=args.seed,
+        triage_mode=args.triage_mode,
+        skip_generate=args.skip_generate,
+        dashboard_output=args.dashboard_out,
+    )
     _print_summary(metrics)
 
 

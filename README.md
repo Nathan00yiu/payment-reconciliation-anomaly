@@ -86,6 +86,15 @@ export GEMINI_API_KEY="your-key"
 uv run python -m src.pipeline --triage-mode gemini
 ```
 
+### Launch the Interactive FinOps Dashboard
+
+Running `python -m src.pipeline` automatically builds a self-contained, zero-dependency HTML operations console at [docs/dashboard.html](docs/dashboard.html) (works offline by opening the file directly, or publishable directly on GitHub Pages):
+
+```bash
+# Rebuild from DuckDB and serve locally on http://127.0.0.1:8501/dashboard.html
+uv run python -m src.dashboard.build --serve --port 8501
+```
+
 ### Run Automated Test Suite & Linter
 
 ```bash
@@ -102,6 +111,46 @@ docker run --rm payment-recon
 
 ---
 
+## Running on Real Data
+
+You can run Stages 2–4 (`dbt` reconciliation → anomaly detection → triage agent) directly on your own exports without invoking the synthetic generator by passing `--input-dir` and `--skip-generate`.
+
+### Option A: Convert Real Stripe Exports
+
+Use the built-in Stripe adapter (`src/ingestion/adapters.py`) to map your internal orders CSV, Stripe Events JSONL (`charge.succeeded`, `payment_intent.succeeded`, `charge.refunded`, `refund.created`), and Stripe Balance Transactions CSV into the canonical 3-file layout:
+
+```bash
+# 1. Adapt Stripe exports to canonical files
+uv run python -m src.ingestion.adapters stripe \
+  --orders path/to/orders.csv \
+  --events path/to/stripe_events.jsonl \
+  --balance path/to/stripe_balance_transactions.csv \
+  --output-dir data/real_raw
+
+# 2. Run reconciliation, anomaly detection, and grounded triage on your real data
+uv run python -m src.pipeline \
+  --input-dir data/real_raw \
+  --output-dir data/real_processed \
+  --skip-generate
+```
+
+### Option B: Bring Your Own Canonical Files
+
+Place the 3 required files into any folder (e.g. `data/my_exports/`) and run with `--skip-generate` (`supporting_logs.jsonl` and `ground_truth_manifest.json` are optional on real data):
+
+| File | Required Fields |
+| :--- | :--- |
+| `internal_orders.csv` | `order_id`, `merchant_id`, `customer_id`, `region`, `currency`, `gross_amount_minor`, `expected_fx_rate`, `expected_usd_cents`, `expected_fee_usd_cents`, `expected_net_usd_cents`, `order_status`, `created_at_utc` |
+| `gateway_webhooks.jsonl` | `event_id`, `event_type` (`payment.captured` / `refund.succeeded` / `chargeback.opened`), `created_at` (ISO-8601), `delivery_attempt`, `gateway`, `payload.{gateway_tx_id, order_id, merchant_id, region, currency, amount_minor, fx_rate, amount_usd_cents, fee_usd_cents, refund_seq, reason}` |
+| `bank_settlements.csv` | `settlement_id`, `batch_id`, `bank_name`, `bank_timezone` (IANA TZ, e.g. `America/New_York`), `order_id`, `gateway_tx_id`, `merchant_id`, `region`, `settlement_currency`, `settled_gross_usd_cents`, `settled_fee_usd_cents`, `settled_refund_usd_cents`, `settled_net_usd_cents`, `bank_fx_rate`, `settled_at_local`, `settlement_date_local` |
+| `supporting_logs.jsonl` *(optional)* | `log_id`, `timestamp_utc`, `service`, `severity`, `merchant_id`, `region`, `bank_name`, `event_code`, `message` |
+
+```bash
+uv run python -m src.pipeline --input-dir data/my_exports --output-dir data/my_processed --skip-generate
+```
+
+---
+
 ## Project Structure
 
 ```text
@@ -110,11 +159,14 @@ docker run --rm payment-recon
 │   ├── raw/                             # Generated raw extracts, ops logs, ground-truth manifest
 │   └── processed/                       # DuckDB warehouse, anomaly alerts, triage tickets, metrics
 ├── docs/
-│   └── architecture.md                  # Detailed architecture, data contracts & design decisions
+│   ├── architecture.md                  # Detailed architecture, data contracts & design decisions
+│   └── dashboard.html                   # Self-contained interactive FinOps dashboard export
 ├── src/
+│   ├── dashboard/                       # DuckDB exporter, HTML template & local server
 │   ├── ingestion/
 │   │   ├── config.py                    # Merchant catalog, FX profiles, generator config
-│   │   └── generator.py                 # Seeded 3-source generator + injected enterprise bugs
+│   │   ├── generator.py                 # Seeded 3-source generator + injected enterprise bugs
+│   │   └── adapters.py                  # Real-data export adapters (Stripe Events + Balance CSV)
 │   ├── transformations/
 │   │   ├── runner.py                    # DuckDB loader + dbt build/test orchestrator
 │   │   └── dbt_project/
@@ -135,7 +187,8 @@ docker run --rm payment-recon
 │   ├── test_ingestion.py                # Reproducibility & bug injection assertions
 │   ├── test_reconciliation.py           # dbt build, dedup integrity, exact balance & TZ tests
 │   ├── test_anomaly_detection.py        # FPR/Recall thresholds & zero-leakage mutation test
-│   └── test_triage_agent.py             # Boundary enforcement, hallucination rejection & smoke eval
+│   ├── test_triage_agent.py             # Boundary enforcement, hallucination rejection & smoke eval
+│   └── test_real_data_mode.py           # Stripe export adapter & --skip-generate end-to-end tests
 ├── Dockerfile
 └── pyproject.toml
 ```

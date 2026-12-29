@@ -16,13 +16,13 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ["USD", "EUR", "GBP", "JPY"]
+                values: ["USD", "EUR", "GBP", "JPY", "CAD", "AUD", "SGD", "CHF", "BRL", "HKD"]
       - name: region
         tests:
           - not_null
           - accepted_values:
               arguments:
-                values: ["US", "EU", "UK", "APAC"]
+                values: ["US", "EU", "UK", "APAC", "LATAM", "GLOBAL"]
       - name: expected_usd_cents
         tests:
           - not_null
